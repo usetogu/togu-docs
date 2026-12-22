@@ -1,0 +1,64 @@
+---
+title: Read a report
+description: What each part of a report says, and which part to read first.
+---
+
+A report starts with the replay, then answers three questions, then lists the fixes. If you have one minute, read the answer to the second question.
+
+## Do assistants recommend the store?
+
+Several AI assistants, with web search on, answer three questions a shopper would ask when they want what you sell. The report counts the answers that recommended you and names the shops they recommended instead.
+
+Being named is not the same as being recommended. The evidence tells the two apart for each answer.
+
+## Did the right product reach checkout?
+
+The shopper gets three attempts each way:
+
+- **In a browser:** it searches the web, opens your store and shops like a person would.
+- **Through the store's own tools:** if your store offers tools for agents, it shops with those alone.
+
+An attempt counts as right when the right product, in the right variant and quantity, got as far as paying. "2 of 3" means two attempts did.
+
+A second AI model decides this from the evidence of each attempt. It does not take the shopper's word for it.
+
+### Why an attempt stopped
+
+When an attempt did not reach payment, the report says how far it got and why. The common reasons:
+
+| Reason | What it usually points to |
+| --- | --- |
+| The store blocked it as a bot | A firewall or bot rule that also turns away agents acting for real shoppers. |
+| A pop-up or cookie banner was in the way | An overlay that cannot be closed without guessing. |
+| It could not choose the variant | Size, flavour or pack selectors that are hard to read or operate. |
+| Adding to the cart did not work | A button that does nothing, or gives no sign that it worked. |
+| The store requires an account | No guest checkout. |
+| A form rejected the details | Strict or unclear validation. |
+| It could not choose delivery or a pick-up point | A delivery widget that only works by hand. |
+
+An attempt that broke on Togu's side is left out of the count, and the report says so.
+
+## What did it cost the agent?
+
+Tokens, dollars and time per attempt, on average. The evidence also has the tokens spent for each right purchase, failed attempts included. Fewer is better: a store that is easy to shop takes an agent less work.
+
+This is what the shopping agent spent. It is not what you pay Togu.
+
+## What an agent can read on the site
+
+These checks look at your site before any shopping:
+
+| Check | Passes when |
+| --- | --- |
+| robots.txt lets AI agents in | Shopping and search agents are not blocked. Blocking only the crawlers that collect training data is a reasonable choice, and is marked partial. |
+| The homepage loads for an AI agent | A browser that introduces itself as ChatGPT's agent gets the page. |
+| llms.txt | There is a short guide to the site at `/llms.txt`. |
+| Sitemap | There is one at `/sitemap.xml`, or `robots.txt` names one. |
+| Product data in schema.org | The product page has JSON-LD with price, currency and availability. |
+| Price readable without JavaScript | The price is in the HTML your server sends. |
+
+A check marked `skipped` could not be made. It says nothing about your store.
+
+## Give the report to your own AI
+
+Add `.md` to a report's address to get it as markdown: `https://usetogu.com/r/<id>.md`. The **Copy for agents** button on the report copies the same text.

@@ -1,0 +1,21 @@
+---
+title: Install the skill
+description: Teach a coding agent when and how to use Togu.
+---
+
+A skill is a short file of instructions that an agent loads when a task calls for it. With Togu's, you can ask "can AI agents buy from my store?" and the agent knows where to start.
+
+## Install
+
+Save the skill where your agent looks for skills. For Claude Code, for all projects:
+
+```sh
+mkdir -p ~/.claude/skills/togu
+curl -fsSL https://docs.usetogu.com/skill.md -o ~/.claude/skills/togu/SKILL.md
+```
+
+Other agents use their own folder. Read [the skill](/skill.md) before you install it, as you would with anything an agent will follow.
+
+## What it does
+
+The skill says when Togu fits, which way in to use and what the agent must not do without asking. For the steps it sends the agent to `https://usetogu.com/agents.md`, so you don't need to update the skill when the API changes.

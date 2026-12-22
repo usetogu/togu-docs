@@ -1,0 +1,79 @@
+---
+title: Connect over MCP
+description: Add Togu to ChatGPT, Claude, Cursor or another app that speaks MCP.
+---
+
+Togu's MCP server is at:
+
+```text
+https://usetogu.com/mcp
+```
+
+It is a remote server that uses Streamable HTTP. When you connect, a browser page opens where you sign in to Togu and allow the app. The tools then work in your own account, so there is nothing to claim.
+
+## Add it to your app
+
+<Tabs items={['Claude Code', 'Cursor', 'Other apps']}>
+<Tab value="Claude Code">
+
+```sh
+claude mcp add --transport http togu https://usetogu.com/mcp
+```
+
+Then type `/mcp` in Claude Code to sign in.
+
+</Tab>
+<Tab value="Cursor">
+
+Add this to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for all projects:
+
+```json
+{
+  "mcpServers": {
+    "togu": { "url": "https://usetogu.com/mcp" }
+  }
+}
+```
+
+</Tab>
+<Tab value="Other apps">
+
+Look for remote MCP servers, custom connectors or custom apps in the app's settings, and add `https://usetogu.com/mcp`. Choose OAuth if it asks how to sign in.
+
+</Tab>
+</Tabs>
+
+If your app cannot open a sign-in, send an account's key as a header instead: `Authorization: Bearer togu_...`. The [API](/docs/api) page shows how to get one.
+
+## Try it
+
+```text
+How are my stores doing on Togu?
+```
+
+```text
+Run yourstore.com again on Togu, then compare it with the last report.
+```
+
+## Tools
+
+| Tool | What it does | Needs a claimed account |
+| --- | --- | --- |
+| `start_runs` | Starts the first run of up to 20 stores | |
+| `get_run` | Where a run stands, its findings and number of fixes | |
+| `read_report` | The whole report as markdown | |
+| `get_account` | Your stores, their schedules and latest runs | |
+| `get_store` | A store's runs, and a comparison of two | |
+| `run_again` | Runs a store again with the same request | Yes |
+| `review_schedule` | Shows a store's schedule before you change it | Yes |
+| `set_schedule` | Runs a store every 1, 7 or 30 days, or stops it | Yes |
+| `list_requests` | Lists a store's own requests | Yes |
+| `add_request` | Adds a request | Yes |
+| `remove_request` | Removes a request and keeps its reports | Yes |
+| `run_request` | Runs a store with one of its own requests | Yes |
+
+If you signed in yourself, your account counts as claimed. No tool adds or removes people.
+
+## Disconnect
+
+Remove the app on the [People page](https://usetogu.com/dashboard/people). It stops working at once.

@@ -1,0 +1,1552 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Togu API",
+    "version": "1.0.0",
+    "description": "Run an AI shopper on a store, and read what happened. The API does what the pages do, as JSON. Every error is `{\"error\": {\"code\", \"message\"}}`, and the message says what to do next."
+  },
+  "servers": [
+    {
+      "url": "https://usetogu.com"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Account",
+      "description": "Make an account and see its stores and runs."
+    },
+    {
+      "name": "Runs",
+      "description": "Start runs and read their results."
+    },
+    {
+      "name": "Stores",
+      "description": "A store's runs, reruns and schedule."
+    },
+    {
+      "name": "Requests",
+      "description": "A store's own shopping requests."
+    }
+  ],
+  "paths": {
+    "/api/account": {
+      "post": {
+        "operationId": "createAccount",
+        "tags": [
+          "Account"
+        ],
+        "summary": "Make an account",
+        "security": [],
+        "description": "Makes an account with no person in it, and answers with its key and a claim link. Needs no credential. The key is shown once. One network address can make up to 5 unclaimed accounts a day. Send this from a program, not from a script on a web page: a request with the `Origin` of another site is refused.",
+        "responses": {
+          "201": {
+            "description": "The new account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewAccount"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`other_site`: the request came from a page on another site.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A limit is reached. The message says which.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getAccount",
+        "tags": [
+          "Account"
+        ],
+        "summary": "Read the account",
+        "security": [
+          {
+            "accountKey": []
+          }
+        ],
+        "description": "Whether a person has claimed the account, its stores, and their recent runs, newest first.",
+        "responses": {
+          "200": {
+            "description": "The account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`no_key`: the request needs a key. `unknown_key`: the key is not known, or its account was removed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs": {
+      "post": {
+        "operationId": "startRuns",
+        "tags": [
+          "Runs"
+        ],
+        "summary": "Start first runs",
+        "security": [
+          {},
+          {
+            "accountKey": []
+          }
+        ],
+        "description": "Starts the first run of up to 20 stores. With a key, the stores join the account. A store that already has a report is not run again: its latest run comes back with `\"started\": false`. Stores that were turned away are listed under `refused`. The whole request fails only when every store was refused.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "stores": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "description": "The stores' addresses."
+                  }
+                },
+                "required": [
+                  "stores"
+                ]
+              },
+              "example": {
+                "stores": [
+                  "yourstore.com",
+                  "another.com"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "The runs, and the stores that were refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartedRuns"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid. `code` says which part.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`no_key`: the request needs a key. `unknown_key`: the key is not known, or its account was removed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`not_claimed`: a person has to claim the account first. `other_account`: the store is in another account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "`not_json`: send the body as JSON, with `Content-Type: application/json`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A limit is reached. The message says which.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{id}": {
+      "get": {
+        "operationId": "getRun",
+        "tags": [
+          "Runs"
+        ],
+        "summary": "Read one run",
+        "security": [
+          {},
+          {
+            "accountKey": []
+          }
+        ],
+        "description": "Where the run stands and, once it is finished, its findings. Anyone can read them. The fixes themselves are included only with the key of the claimed account that holds the store; everyone else gets `fix_count`. While the run is `queued` or `running`, the `Retry-After` header says how many seconds to wait before asking again.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The run's id, as in `/r/<id>`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The run.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait. Only while the run is going.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`no_key`: the request needs a key. `unknown_key`: the key is not known, or its account was removed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is nothing with this address or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stores/{domain}": {
+      "get": {
+        "operationId": "getStore",
+        "tags": [
+          "Stores"
+        ],
+        "summary": "List a store's runs",
+        "security": [],
+        "description": "The store and up to 60 of its runs, newest first. Use it to find out whether a store already has a report.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "description": "The store's address, like `yourstore.com`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "yourstore.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Store"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "runs": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Run"
+                          }
+                        }
+                      },
+                      "required": [
+                        "runs"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is nothing with this address or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stores/{domain}/runs": {
+      "post": {
+        "operationId": "runStoreAgain",
+        "tags": [
+          "Stores"
+        ],
+        "summary": "Run a store again",
+        "security": [
+          {
+            "accountKey": []
+          }
+        ],
+        "description": "Runs the store with the same shopping request as before, so the reports compare. Needs a claimed account. If the store is in no account yet, it joins yours. A run of the same request that is already going is returned instead of a new one.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "description": "The store's address, like `yourstore.com`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "yourstore.com"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "The run.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "run": {
+                      "$ref": "#/components/schemas/Run"
+                    }
+                  },
+                  "required": [
+                    "run"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`no_key`: the request needs a key. `unknown_key`: the key is not known, or its account was removed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`not_claimed`: a person has to claim the account first. `other_account`: the store is in another account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is nothing with this address or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The change conflicts with the current state. `code` says how.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stores/{domain}/schedule": {
+      "put": {
+        "operationId": "setSchedule",
+        "tags": [
+          "Stores"
+        ],
+        "summary": "Set or stop a schedule",
+        "security": [
+          {
+            "accountKey": []
+          }
+        ],
+        "description": "Runs the store every 1, 7 or 30 days. `null` stops it. Needs the claimed account that holds the store.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "description": "The store's address, like `yourstore.com`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "yourstore.com"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "days": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "enum": [
+                      1,
+                      7,
+                      30,
+                      null
+                    ],
+                    "description": "Days between runs, or `null` for none."
+                  }
+                },
+                "required": [
+                  "days"
+                ]
+              },
+              "example": {
+                "days": 7
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The store with its new schedule.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Store"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid. `code` says which part.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`no_key`: the request needs a key. `unknown_key`: the key is not known, or its account was removed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`not_claimed`: a person has to claim the account first. `other_account`: the store is in another account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is nothing with this address or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The change conflicts with the current state. `code` says how.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "`not_json`: send the body as JSON, with `Content-Type: application/json`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stores/{domain}/requests": {
+      "get": {
+        "operationId": "listRequests",
+        "tags": [
+          "Requests"
+        ],
+        "summary": "List a store's requests",
+        "security": [
+          {
+            "accountKey": []
+          }
+        ],
+        "description": "The store's own shopping requests, beside the default one. Needs the claimed account that holds the store.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "description": "The store's address, like `yourstore.com`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "yourstore.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "store": {
+                      "type": "string",
+                      "description": "The store's address."
+                    },
+                    "default_request": {
+                      "description": "The request Togu wrote for this store. `null` until its first run has planned one.",
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "request": {
+                              "type": "string",
+                              "description": "What the shopper asks for."
+                            },
+                            "right_purchase": {
+                              "type": "string",
+                              "description": "What must be in the cart."
+                            }
+                          },
+                          "required": [
+                            "request",
+                            "right_purchase"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "requests": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/StoreRequest"
+                      }
+                    }
+                  },
+                  "required": [
+                    "store",
+                    "default_request",
+                    "requests"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`no_key`: the request needs a key. `unknown_key`: the key is not known, or its account was removed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`not_claimed`: a person has to claim the account first. `other_account`: the store is in another account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is nothing with this address or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "addRequest",
+        "tags": [
+          "Requests"
+        ],
+        "summary": "Add a request",
+        "security": [
+          {
+            "accountKey": []
+          }
+        ],
+        "description": "Adds a shopping request of the store's own, up to 5 per store. Adding starts no run. Needs the claimed account that holds the store. Reports of its runs are public, like every report.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "description": "The store's address, like `yourstore.com`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "yourstore.com"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "request": {
+                    "type": "string",
+                    "description": "What a shopper writes to an assistant.",
+                    "minLength": 10,
+                    "maxLength": 500
+                  },
+                  "right_purchase": {
+                    "type": "string",
+                    "description": "What must be in the cart: product, variant and quantity. Without it, the cart is judged against the request.",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "request"
+                ]
+              },
+              "example": {
+                "request": "Buy me two 12-packs of the lemon sparkling water.",
+                "right_purchase": "Lemon sparkling water, 12-pack, quantity 2"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The new request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request": {
+                      "$ref": "#/components/schemas/StoreRequest"
+                    }
+                  },
+                  "required": [
+                    "request"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid. `code` says which part.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`no_key`: the request needs a key. `unknown_key`: the key is not known, or its account was removed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`not_claimed`: a person has to claim the account first. `other_account`: the store is in another account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is nothing with this address or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The change conflicts with the current state. `code` says how.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "`not_json`: send the body as JSON, with `Content-Type: application/json`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stores/{domain}/requests/{id}": {
+      "delete": {
+        "operationId": "removeRequest",
+        "tags": [
+          "Requests"
+        ],
+        "summary": "Remove a request",
+        "security": [
+          {
+            "accountKey": []
+          }
+        ],
+        "description": "Removes a request. Its reports stay. Needs the claimed account that holds the store.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "description": "The store's address, like `yourstore.com`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "yourstore.com"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The request's id.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request is gone.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "removed": {
+                      "type": "string",
+                      "description": "The id of the removed request.",
+                      "format": "uuid"
+                    },
+                    "store": {
+                      "type": "string",
+                      "description": "The store's address."
+                    }
+                  },
+                  "required": [
+                    "removed",
+                    "store"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`no_key`: the request needs a key. `unknown_key`: the key is not known, or its account was removed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`not_claimed`: a person has to claim the account first. `other_account`: the store is in another account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is nothing with this address or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stores/{domain}/requests/{id}/runs": {
+      "post": {
+        "operationId": "runRequest",
+        "tags": [
+          "Requests"
+        ],
+        "summary": "Run a request",
+        "security": [
+          {
+            "accountKey": []
+          }
+        ],
+        "description": "Runs the store with this request. Its reports compare with each other, not with those of the default request. A store has one run at a time: if a run of another request is going, the answer is `409` with `run_going`.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "description": "The store's address, like `yourstore.com`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "yourstore.com"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The request's id.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "The run.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "run": {
+                      "$ref": "#/components/schemas/Run"
+                    }
+                  },
+                  "required": [
+                    "run"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`no_key`: the request needs a key. `unknown_key`: the key is not known, or its account was removed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`not_claimed`: a person has to claim the account first. `other_account`: the store is in another account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is nothing with this address or id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The change conflicts with the current state. `code` says how.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "accountKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "The account's key, from `POST /api/account`. It starts with `togu_`."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A fixed word for the error."
+              },
+              "message": {
+                "type": "string",
+                "description": "What went wrong and what to do next."
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          },
+          "refused": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RefusedStore"
+            },
+            "description": "Only from `POST /api/runs`, when every store was refused."
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "RefusedStore": {
+        "type": "object",
+        "properties": {
+          "store": {
+            "type": "string",
+            "description": "The address as you sent it."
+          },
+          "code": {
+            "type": "string",
+            "description": "Why, as a fixed word."
+          },
+          "message": {
+            "type": "string",
+            "description": "Why, in a sentence."
+          }
+        },
+        "required": [
+          "store",
+          "code",
+          "message"
+        ]
+      },
+      "NewAccount": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The account's key. Shown once."
+          },
+          "claimed": {
+            "type": "boolean",
+            "const": false
+          },
+          "claim_url": {
+            "type": "string",
+            "description": "Where a person takes the whole account, its stores and its key.",
+            "format": "uri"
+          },
+          "expires_at": {
+            "type": "string",
+            "description": "When the account is removed if nobody claims it.",
+            "format": "date-time"
+          },
+          "next": {
+            "type": "string",
+            "description": "What to do next."
+          }
+        },
+        "required": [
+          "key",
+          "claimed",
+          "claim_url",
+          "expires_at",
+          "next"
+        ]
+      },
+      "Account": {
+        "type": "object",
+        "properties": {
+          "claimed": {
+            "type": "boolean",
+            "description": "Whether a person has claimed the account."
+          },
+          "claim_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The claim link. `null` once claimed.",
+            "format": "uri"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When an unclaimed account is removed. `null` once claimed.",
+            "format": "date-time"
+          },
+          "stores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Store"
+            }
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Run"
+            }
+          }
+        },
+        "required": [
+          "claimed",
+          "claim_url",
+          "expires_at",
+          "stores",
+          "runs"
+        ]
+      },
+      "Store": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "The store's address."
+          },
+          "name": {
+            "type": "string",
+            "description": "Its brand, or its address until the brand is known."
+          },
+          "url": {
+            "type": "string",
+            "description": "The store's page on Togu.",
+            "format": "uri"
+          },
+          "schedule_days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              1,
+              7,
+              30,
+              null
+            ],
+            "description": "Days between scheduled runs, or `null`."
+          }
+        },
+        "required": [
+          "domain",
+          "name",
+          "url",
+          "schedule_days"
+        ]
+      },
+      "Run": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The run's id.",
+            "format": "uuid"
+          },
+          "store": {
+            "type": "string",
+            "description": "The store's address."
+          },
+          "status": {
+            "type": "string",
+            "description": "Where the run stands. `finished` and `failed` are final.",
+            "enum": [
+              "queued",
+              "running",
+              "finished",
+              "failed"
+            ]
+          },
+          "progress": {
+            "type": "string",
+            "description": "What the run is doing, in words. Only present when there is something to say."
+          },
+          "error": {
+            "type": "string",
+            "description": "Why the run failed. Only present when it did."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the run was asked for.",
+            "format": "date-time"
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When it ended. `null` until then.",
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string",
+            "description": "The report as a page.",
+            "format": "uri"
+          },
+          "markdown_url": {
+            "type": "string",
+            "description": "The report as markdown, with every attempt.",
+            "format": "uri"
+          },
+          "json_url": {
+            "type": "string",
+            "description": "This run as JSON.",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "id",
+          "store",
+          "status",
+          "created_at",
+          "finished_at",
+          "url",
+          "markdown_url",
+          "json_url"
+        ]
+      },
+      "StartedRuns": {
+        "type": "object",
+        "properties": {
+          "runs": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Run"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "started": {
+                      "type": "boolean",
+                      "description": "`false` when the store already had a run and nothing new was started."
+                    }
+                  },
+                  "required": [
+                    "started"
+                  ]
+                }
+              ]
+            }
+          },
+          "refused": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RefusedStore"
+            }
+          },
+          "next": {
+            "type": "string",
+            "description": "What to do next."
+          }
+        },
+        "required": [
+          "runs",
+          "refused",
+          "next"
+        ]
+      },
+      "RunResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Run"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "request_to_the_agent": {
+                "type": "string",
+                "description": "What the shopper asked for."
+              },
+              "right_purchase": {
+                "type": "string",
+                "description": "What the right purchase is."
+              },
+              "fixes_url": {
+                "type": "string",
+                "description": "Where a person signs in to see the fixes. Only on a finished run.",
+                "format": "uri"
+              },
+              "agent_url": {
+                "type": "string",
+                "description": "Where a person signs in to review a hand-off to their agent. Only on a finished run.",
+                "format": "uri"
+              },
+              "retry_saves_store": {
+                "type": "boolean",
+                "description": "Present on a failed run when starting it again would add the store to your account."
+              },
+              "report": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Report"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "`null` until the run is finished."
+              }
+            },
+            "required": [
+              "report"
+            ]
+          }
+        ]
+      },
+      "Finding": {
+        "type": "object",
+        "properties": {
+          "sentence": {
+            "type": "string",
+            "description": "The finding in plain words."
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What it rests on."
+          }
+        },
+        "required": [
+          "sentence",
+          "evidence"
+        ]
+      },
+      "Report": {
+        "type": "object",
+        "properties": {
+          "recommend": {
+            "$ref": "#/components/schemas/Finding",
+            "description": "Do assistants recommend the store, and who instead?"
+          },
+          "right": {
+            "$ref": "#/components/schemas/Finding",
+            "description": "Did the right product reach checkout?"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/Finding",
+            "description": "What did it cost the agent?"
+          },
+          "numbers": {
+            "$ref": "#/components/schemas/Numbers"
+          },
+          "fix_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "description": "How many fixes the report has."
+          },
+          "fixes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fix"
+            },
+            "description": "Only for the claimed account that holds the store."
+          }
+        },
+        "required": [
+          "recommend",
+          "right",
+          "cost",
+          "numbers",
+          "fix_count"
+        ]
+      },
+      "Fix": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The fix in a few words."
+          },
+          "why": {
+            "type": "string",
+            "description": "The evidence for it."
+          },
+          "how": {
+            "type": "string",
+            "description": "What to change."
+          }
+        },
+        "required": [
+          "title",
+          "why",
+          "how"
+        ]
+      },
+      "Numbers": {
+        "type": "object",
+        "properties": {
+          "answers": {
+            "type": "integer",
+            "description": "Answers collected from assistants."
+          },
+          "recommended": {
+            "type": "integer",
+            "description": "Answers that recommended the store."
+          },
+          "browser": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WayNumbers"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The attempts in a browser."
+          },
+          "tools": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WayNumbers"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The attempts through the store's own tools. `null` when there were none."
+          }
+        },
+        "required": [
+          "answers",
+          "recommended",
+          "browser",
+          "tools"
+        ]
+      },
+      "WayNumbers": {
+        "type": "object",
+        "properties": {
+          "attempts": {
+            "type": "integer",
+            "description": "Attempts that ran to an end. Ones that broke on our side are left out."
+          },
+          "right": {
+            "type": "integer",
+            "description": "Got the right product to the point of paying."
+          },
+          "reached": {
+            "type": "integer",
+            "description": "Got to the point of paying, with any product."
+          },
+          "tokens": {
+            "type": "integer",
+            "description": "Tokens per attempt, on average."
+          },
+          "cost": {
+            "type": "number",
+            "description": "US dollars per attempt, on average."
+          },
+          "seconds": {
+            "type": "integer",
+            "description": "Seconds per attempt, on average."
+          },
+          "tokens_per_purchase": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "All tokens spent, divided by the right purchases. `null` when there were none."
+          }
+        },
+        "required": [
+          "attempts",
+          "right",
+          "reached",
+          "tokens",
+          "cost",
+          "seconds",
+          "tokens_per_purchase"
+        ]
+      },
+      "StoreRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The request's id.",
+            "format": "uuid"
+          },
+          "store": {
+            "type": "string",
+            "description": "The store's address."
+          },
+          "request": {
+            "type": "string",
+            "description": "What the shopper asks for."
+          },
+          "right_purchase": {
+            "type": "string",
+            "description": "What must be in the cart."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When it was added.",
+            "format": "date-time"
+          },
+          "runs_url": {
+            "type": "string",
+            "description": "Where to `POST` to run it.",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "id",
+          "store",
+          "request",
+          "right_purchase",
+          "created_at",
+          "runs_url"
+        ]
+      }
+    }
+  }
+}

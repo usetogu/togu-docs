@@ -1,0 +1,107 @@
+---
+title: Use the API
+description: From no account to a finished report, in four requests.
+---
+
+The API is at `https://usetogu.com/api`. Bodies and answers are JSON. Every operation is in the [API reference](/docs/api-reference/account/createAccount), and the whole of it in [openapi.json](/openapi.json).
+
+<Steps>
+<Step>
+
+### Make an account
+
+```sh
+curl -X POST https://usetogu.com/api/account
+```
+
+The answer has a `key` and a `claim_url`. The key is shown once, so keep it. Send it with every later request:
+
+```text
+Authorization: Bearer togu_...
+```
+
+</Step>
+<Step>
+
+### Start the runs
+
+Up to 20 stores in one request:
+
+```sh
+curl -X POST https://usetogu.com/api/runs \
+  -H "Authorization: Bearer $TOGU_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"stores": ["yourstore.com", "another.com"]}'
+```
+
+Each store comes back under `runs`, or under `refused` with a reason. `"started": false` means the store already had a report and you got that one.
+
+</Step>
+<Step>
+
+### Wait
+
+Ask every 30 seconds until no run is `queued` or `running`:
+
+```sh
+curl https://usetogu.com/api/account -H "Authorization: Bearer $TOGU_KEY"
+```
+
+A run ends as `finished` or `failed`. A failed one says why in `error`.
+
+</Step>
+<Step>
+
+### Read the reports
+
+Each run has a `markdown_url` with the findings, the evidence and every attempt. For the numbers as JSON:
+
+```sh
+curl https://usetogu.com/api/runs/<id>
+```
+
+</Step>
+</Steps>
+
+Then hand the result to the person. `fixes_url` lets them sign in, save that one store and see its fixes. Offer `claim_url` only if they want the whole account, key included: see [Claim what an agent made](/docs/accounts#claim-what-an-agent-made).
+
+## Before and after a claim
+
+| | Not claimed | Claimed |
+| --- | --- | --- |
+| Start first runs | 5 a day | Yes |
+| Stores in the account | 20 | No such limit |
+| Read findings and evidence | Yes | Yes |
+| Read fixes | No | Yes |
+| Run again, schedules, own requests | No | Yes |
+| Add or remove people | No | No, a person does that |
+| Lifetime | Removed after 14 days | Stays |
+
+If a person's account asks for a store that an unclaimed account holds, the store moves to the person's account.
+
+There is also a daily limit on free first runs, shared by everyone.
+
+You can call `POST /api/runs` without a key too. The run starts, but the store joins no account.
+
+## Errors
+
+```json
+{ "error": { "code": "not_claimed", "message": "A person has to claim this account first. ..." } }
+```
+
+Use `code` in a program. Show `message` to a person: it says what to do next.
+
+| Status | Codes | What to do |
+| --- | --- | --- |
+| 400 | `bad_address`, `no_store`, `too_many_stores`, `bad_json`, `bad_days`, `bad_request`, `bad_right_purchase` | Correct the request. |
+| 401 | `no_key`, `unknown_key` | Send a key, or make a new account. |
+| 403 | `not_claimed` | Ask the person to open the claim link. |
+| 403 | `other_account` | The store is in another account. Don't retry. |
+| 403 | `other_site` | Send the request from a program, not from a web page. |
+| 404 | `no_store`, `no_run`, `no_request`, `not_found` | Check the address or the id. |
+| 409 | `run_going` | Wait for the store's current run to finish. |
+| 409 | `too_many_requests` | The store has five requests of its own. Remove one first. |
+| 409 | `schedule_changed`, `store_changed` | Read the current state, then decide again. |
+| 415 | `not_json` | Send `Content-Type: application/json`. |
+| 429 | `account_limit`, `account_stores`, `day_limit`, `too_many_accounts` | A limit is reached. The message says which. |
+| 500 | `broke` | Something failed on Togu's side. Try again. |

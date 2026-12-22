@@ -1,0 +1,20 @@
+{
+  "title": "Togu Docs",
+  "pages": [
+    "---Start---",
+    "index",
+    "first-report",
+    "read-a-report",
+    "how-a-run-works",
+    "---Improve---",
+    "fix-and-rerun",
+    "requests-and-schedules",
+    "accounts",
+    "---For agents---",
+    "agents",
+    "api",
+    "mcp",
+    "skill",
+    "api-reference"
+  ]
+}
