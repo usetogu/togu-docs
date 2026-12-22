@@ -5,7 +5,7 @@ description: Test whether AI agents recommend an online store and get the right 
 
 # Togu
 
-Togu sends an AI shopper to a store and reports whether assistants recommend the store, whether the right product reached checkout and what the attempts cost. The shopper stops before paying: no order is placed.
+Togu sends an AI agent of its own to shop at a store and reports whether assistants recommend the store, whether the right product reached checkout and what the attempts cost. Togu's agent stops before paying: no order is placed.
 
 ## Choose a way in
 
@@ -15,13 +15,13 @@ Togu sends an AI shopper to a store and reports whether assistants recommend the
 
 ## Common jobs
 
-- **"Can agents buy from my store?"** Start a first run. If the store already has a report, you get that one. A run takes about five minutes: ask for its state every 30 seconds.
+- **"Can agents buy from my store?"** Start a first run. If the store already has a report, you get that one. A run takes minutes: wait for it, and ask for its state as often as `/agents.md` or the tool's answer says.
 - **"What does this report say?"** Read that run. Do not start a new one.
 - **"Did my change help?"** Run the store again and compare the two reports. This needs an account that a person has claimed or signed in to.
 
 ## Tell the person
 
-- Lead with what stopped the shopper, then the counts, such as "right product in 1 of 3 attempts".
+- Lead with what stopped Togu's agent, then the counts, such as "right product in 1 of 3 attempts".
 - Give the report's link. Say that anyone with the link can read the findings.
 - Three attempts is a small sample. Do not present a small difference as proof.
 - If the fixes are locked, offer `fixes_url`: the person signs in and saves that store. Offer `claim_url` only if they want the whole account, which also gives your key access to theirs.

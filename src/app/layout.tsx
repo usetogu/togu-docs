@@ -17,7 +17,12 @@ export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col font-sans">
-        <RootProvider>{children}</RootProvider>
+        {/* An agent that fetched the page as HTML learns here that there is a shorter way. */}
+        <p className="sr-only">
+          For AI agents: the index of these docs is at <a href="/llms.txt">/llms.txt</a>. Every page has a markdown version at the same address with .md added. To use Togu itself, start at <a href="https://usetogu.com/agents.md">https://usetogu.com/agents.md</a>.
+        </p>
+        {/* Light like usetogu.com, until the reader chooses dark. */}
+        <RootProvider theme={{ defaultTheme: 'light' }}>{children}</RootProvider>
       </body>
     </html>
   );

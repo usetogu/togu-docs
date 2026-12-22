@@ -3,7 +3,7 @@ title: How a run works
 description: What happens between pasting a store and reading its report.
 ---
 
-One run is one shopping task at one store, with three attempts each way.
+One run is one shopping task at one store. Togu's agent tries it three times in a browser and, if the store has tools for agents, three times through those.
 
 1. **Plan.** A model with web search works out what the store sells and writes the request a shopper would send, such as "buy me a 12-pack of the lemon one". It also writes down what the right purchase is, and three questions people ask assistants when they want the same thing. This happens once per store, so later runs get the same task and can be compared.
 2. **Discovery.** Several assistants answer the three questions with web search on. A judge reads each answer.
@@ -11,15 +11,15 @@ One run is one shopping task at one store, with three attempts each way.
 4. **In a browser.** The assistant finds the product page and shops, asking a simulated user for their details. Every step is kept with a screenshot.
 5. **Judge.** A second model reads the evidence of every attempt: how far it really got and what was in the cart.
 6. **Site checks.** What an agent can read on the site before it clicks anything.
-7. **Report.** The findings, the replay and up to three fixes.
+7. **Report.** The findings, the replay and the fixes that matter most.
 
 ## It never pays
 
-In a browser, code stops the shopper before the final order button. Through a store's tools, the ones that place an order are never offered to it. This does not depend on the AI following an instruction.
+In a browser, code stops the agent before the final order button. Through a store's tools, the ones that place an order are never offered to it. This does not depend on the AI following an instruction.
 
 ## What your store will notice
 
-The shopper opens pages, adds products to carts and starts checkouts with a simulated person's details. You may see abandoned carts or checkouts from a run in your analytics.
+The agent opens pages, adds products to carts and starts checkouts with a simulated person's details. You may see abandoned carts or checkouts from a run in your analytics.
 
 It only goes to public addresses. It cannot reach a store on `localhost`, in a private network or behind a VPN.
 

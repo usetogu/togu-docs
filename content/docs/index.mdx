@@ -1,24 +1,41 @@
 ---
-title: What Togu does
-description: Togu sends an AI shopper to your store and tells you what happened.
+title: Getting started
+description: Get a store's first report with your own AI agent or on the website.
 ---
 
-People ask AI assistants to shop for them. When an assistant recommends another shop, or puts the wrong product in the cart, you lose a sale you never see.
+Togu sends an AI agent to shop at your store and reports whether AI assistants recommend it, whether the right product reached checkout and what the attempts cost. Togu's agent stops before paying, so no order is placed.
 
-Togu goes and looks. It asks assistants the questions your shoppers ask, sends an AI shopper to buy something from your store, and writes a report that answers three questions:
+A store's first run is free and needs no account. It takes a few minutes.
 
-1. **Do assistants recommend your store?** And if not, who instead?
-2. **Did the right product reach checkout?** Counted over three attempts each way.
-3. **What did it cost the agent?** In tokens, dollars and time.
+## Start with your own agent
 
-Every finding is one plain sentence with the evidence beneath it. There is no score. The report ends in up to three fixes, the ones that matter most.
+Copy this prompt into an agent of yours that can send web requests, such as a coding agent:
 
-The AI shopper **never pays**. It stops before the final order button, so no order is placed.
+```text
+Read https://usetogu.com/agents.md and follow it to get a Togu report for each of my stores. When the reports are finished, tell me what they say and give me the link that puts them in my account. If I have not named the stores, ask me for their addresses first.
+```
 
-## Where to go next
+Your agent makes an account of its own, starts the runs and reads the reports. You sign in only at the end, to keep them. For a chat app, [connect Togu over MCP](/docs/ai-tools/mcp) instead.
 
-<Cards>
-  <Card title="Get your first report" href="/docs/first-report" description="Paste a store's address and wait about five minutes." />
-  <Card title="Read a report" href="/docs/read-a-report" description="What each part says and what to look at first." />
-  <Card title="Use Togu from an agent" href="/docs/agents" description="The API, MCP and a skill for your AI assistant." />
-</Cards>
+## Start on the website
+
+1. Open [usetogu.com](https://usetogu.com) and enter the store's address, like `yourstore.com`. If the store already has a report, you get that one and no new run starts.
+2. Wait for the run. The page shows what it is doing, and you can close it and come back to the same address.
+3. Read the report. Each finding is one sentence with its evidence beneath, and the report says how it counted.
+4. To read the fixes, sign in from the report and save the store to your account. Signing in is a link sent to your email. There is no password.
+
+<Callout title="Reports are public">
+Anyone with a report's address can read its findings and evidence, screenshots included. Only the fixes are kept for the store's account.
+</Callout>
+
+## Start with the API
+
+The API is described in one place, by Togu itself: [usetogu.com/agents.md](https://usetogu.com/agents.md). It is written for an agent and short enough for a person: the requests, the limits and what each error means.
+
+## Next steps
+
+- **[See what happens inside a run](/docs/how-a-run-works):** the steps, why it never pays and how much to read into one run.
+- **[See whether a fix worked](/docs/guides/run-again):** run the store again and compare before and after.
+- **[Test what your shoppers ask for](/docs/guides/your-own-requests):** add shopping requests of your own.
+- **[Share the reports](/docs/guides/accounts):** add colleagues, and take over what an agent made.
+- **[Connect your agent](/docs/ai-tools):** a prompt, MCP and a skill.

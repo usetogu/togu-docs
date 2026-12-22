@@ -43,7 +43,7 @@ Look for remote MCP servers, custom connectors or custom apps in the app's setti
 </Tab>
 </Tabs>
 
-If your app cannot open a sign-in, send an account's key as a header instead: `Authorization: Bearer togu_...`. The [API](/docs/api) page shows how to get one.
+If your app cannot open a sign-in, send an account's key as a header instead: `Authorization: Bearer togu_...`. [usetogu.com/agents.md](https://usetogu.com/agents.md) says how an agent gets one.
 
 ## Try it
 
@@ -57,22 +57,9 @@ Run yourstore.com again on Togu, then compare it with the last report.
 
 ## Tools
 
-| Tool | What it does | Needs a claimed account |
-| --- | --- | --- |
-| `start_runs` | Starts the first run of up to 20 stores | |
-| `get_run` | Where a run stands, its findings and number of fixes | |
-| `read_report` | The whole report as markdown | |
-| `get_account` | Your stores, their schedules and latest runs | |
-| `get_store` | A store's runs, and a comparison of two | |
-| `run_again` | Runs a store again with the same request | Yes |
-| `review_schedule` | Shows a store's schedule before you change it | Yes |
-| `set_schedule` | Runs a store every 1, 7 or 30 days, or stops it | Yes |
-| `list_requests` | Lists a store's own requests | Yes |
-| `add_request` | Adds a request | Yes |
-| `remove_request` | Removes a request and keeps its reports | Yes |
-| `run_request` | Runs a store with one of its own requests | Yes |
+Your app lists the tools and their arguments once it is connected: the server describes them itself. They start runs, read reports and the account, run a store again, and manage schedules and a store's own requests.
 
-If you signed in yourself, your account counts as claimed. No tool adds or removes people.
+A tool that starts a run again asks the agent to confirm that you asked for it.
 
 ## Disconnect
 

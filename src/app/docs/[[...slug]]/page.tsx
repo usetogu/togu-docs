@@ -8,7 +8,6 @@ import {
   ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
-import { OpenAPIPage } from '@/components/api-page';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
@@ -21,28 +20,13 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   const markdownUrl = `${page.url}.md`;
 
-  if (page.type === 'openapi') {
-    return (
-      <DocsPage full>
-        <DocsTitle>{page.data.title}</DocsTitle>
-        <div className="flex flex-row gap-2 items-center border-b pb-6">
-          <MarkdownCopyButton markdownUrl={markdownUrl} />
-          <ViewOptionsPopover markdownUrl={markdownUrl} />
-        </div>
-        <DocsBody>
-          <OpenAPIPage {...page.data.getOpenAPIPageProps()} />
-        </DocsBody>
-      </DocsPage>
-    );
-  }
-
   const { body: MDX, toc } = await page.data.load();
 
   return (
     <DocsPage toc={toc} full={page.data.full}>
-      <DocsTitle>{page.data.title}</DocsTitle>
+      <DocsTitle>{page.data.title}.</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b pb-6">
+      <div className="page-actions flex flex-row items-center gap-2 border-b pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover
           markdownUrl={markdownUrl}

@@ -1,11 +1,25 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
-@import 'fumadocs-openapi/css/preset.css';
 
 @theme inline {
   --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, 'SF Mono', Menlo, monospace;
+  --color-lime: #c6f135;
+  --color-lemon: #ffe45c;
+  --color-mint: #9df2d0;
+  --shadow-soft: 0 24px 60px -24px rgb(29 21 53 / 0.3);
+  --animate-sway: sway 22s ease-in-out infinite alternate;
+  --animate-ripple: ripple 9s linear infinite;
+  @keyframes sway { from { translate: -4% -3%; scale: 1; } to { translate: 5% 4%; scale: 1.12; } }
+  @keyframes ripple { from { scale: 1; opacity: 0.6; } to { scale: 1.85; opacity: 0; } }
+}
+
+/* Everything is round: the corners the components of Fumadocs use. */
+@theme {
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.5rem;
 }
 
 /* The Togu brand: white and an aubergine ink, violet for links. */
@@ -23,7 +37,7 @@
   --color-fd-primary-foreground: #ffffff;
   --color-fd-secondary: #f6f4fb;
   --color-fd-secondary-foreground: #1d1535;
-  --color-fd-accent: #ece8f7;
+  --color-fd-accent: #efebf9;
   --color-fd-accent-foreground: #1d1535;
   --color-fd-ring: #5b3be0;
 }
@@ -55,3 +69,76 @@ html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
 }
+
+/* The classes of usetogu.com, under the same names. */
+@layer components {
+  .btn { @apply inline-block rounded-full bg-lime px-6 py-3 font-semibold text-[#1d1535] transition; }
+  .btn-ink { @apply inline-block rounded-full bg-fd-foreground px-6 py-3 font-semibold text-fd-background transition; }
+  .btn-quiet { @apply inline-block rounded-full border bg-fd-background px-5 py-2 text-sm font-medium text-fd-foreground transition hover:border-fd-foreground; }
+  .btn-text { @apply text-sm text-fd-muted-foreground underline decoration-fd-border underline-offset-4 hover:text-fd-foreground; }
+  .pill-form { @apply flex w-full cursor-pointer items-center gap-2 rounded-full bg-fd-popover p-1.5 pl-6 text-left shadow-soft; }
+  .pill-button { @apply w-44 shrink-0 px-2 text-center group-hover:-translate-y-0.5 group-active:translate-y-0; }
+  .card { @apply rounded-3xl border bg-fd-background p-6 transition hover:border-fd-foreground; }
+  .label { @apply font-mono text-xs tracking-[0.06em] text-fd-muted-foreground uppercase; }
+  .highlighter { @apply text-lime dark:text-lime/40; }
+  .sun { @apply rounded-full text-[#1d1535]; background: linear-gradient(155deg in oklab, var(--color-lemon), var(--color-lime)); }
+  .ripple { @apply animate-ripple rounded-full border border-current; }
+  .glow { @apply pointer-events-none absolute -z-10 overflow-hidden dark:opacity-25; mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 72%, transparent); }
+  .glow > * { @apply absolute animate-sway rounded-full blur-[90px]; }
+}
+
+/* The reading pages look like the signed-in app: a mist panel whose links are pills, the one
+   you are on white, beside a white page. */
+#nd-sidebar { border-inline-end: 0; }
+:is(#nd-sidebar, #nd-sidebar-mobile) :is(a, button)[class~='p-2'] {
+  border-radius: 9999px;
+  border-inline-start: 0.375rem solid transparent;
+  padding-inline-end: 0.75rem;
+  color: var(--color-fd-foreground);
+  font-weight: 500;
+}
+/* The names of the groups are labels. */
+:is(#nd-sidebar, #nd-sidebar-mobile) [class*='inline-flex'][class*='mt-6'] {
+  border-inline-start: 0.375rem solid transparent;
+  color: var(--color-fd-muted-foreground);
+  font: 500 0.75rem/1rem var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#nd-sidebar :is(a, button)[class~='p-2']:hover { background: var(--color-fd-accent); }
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active='true'] {
+  background: var(--color-fd-background);
+  box-shadow: 0 1px 3px rgb(29 21 53 / 0.1);
+}
+#nd-sidebar-mobile a[data-active='true'] { background: var(--color-fd-muted); box-shadow: none; }
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active='true']::before { display: none; }
+[data-search-full] { border-radius: 9999px; background: var(--color-fd-background); padding: 0.5rem 0.5rem 0.5rem 0.875rem; }
+[data-search-full]:hover { border-color: var(--color-fd-foreground); }
+[data-search-full] kbd { border-radius: 9999px; }
+
+#nd-page h1 { font-size: 2.25rem; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.prose :is(h2, h3, h4) { font-weight: 800; letter-spacing: -0.02em; }
+@media (min-width: 40rem) { #nd-page h1 { font-size: 3rem; } }
+.page-actions :is(button, a) { border-radius: 9999px; background: var(--color-fd-background); padding-inline: 1rem; }
+.page-actions :is(button, a):hover { border-color: var(--color-fd-foreground); }
+
+/* The anchors of headings carry the attribute too: a card is the block. */
+[data-card].block { background: var(--color-fd-background); padding: 1.5rem; }
+a[data-card].block:hover { background: var(--color-fd-background); border-color: var(--color-fd-foreground); }
+[data-card].block h3 { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; }
+
+/* The number of a step is a small sun. */
+.fd-step::before {
+  background: linear-gradient(155deg in oklab, var(--color-lemon), var(--color-lime));
+  color: #1d1535;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* A prompt is one long line: wrap it, so it can be read before it is copied. */
+#nd-page figure.shiki pre { width: 100%; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+#nd-page figure.shiki pre code { padding-inline-end: 2.5rem; }

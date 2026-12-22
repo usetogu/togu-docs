@@ -1,8 +1,10 @@
 # togu-docs
 
-The documentation of [Togu](https://usetogu.com), for people and for agents. Togu sends an AI shopper to an online store and reports whether assistants recommend it and whether the right product reaches checkout.
+The documentation of [Togu](https://usetogu.com), for people and for agents. Togu sends an AI agent to shop at an online store and reports whether assistants recommend it and whether the right product reaches checkout.
 
-Every page is written once and served as a page, as markdown and over MCP.
+Every page is written once and served as a page and as markdown.
+
+Togu describes itself: its API at [usetogu.com/agents.md](https://usetogu.com/agents.md), its MCP tools in the server's own list, an error in its message and a report in the report. These docs link there and copy none of it, so there is one place to change.
 
 ## Run it
 
@@ -17,17 +19,16 @@ pnpm dev          # http://localhost:3000
 
 | What | Where |
 | --- | --- |
-| Guides | `content/docs/*.mdx`, in the order of `content/docs/meta.json` |
-| API reference | `public/openapi.json`: a page for each operation is made from it |
+| Pages | `content/docs`, in three groups: Start, Guides (`guides/`) and AI tools (`ai-tools/`). Each folder's `meta.json` sets the order |
 | The skill for agents | `skills/togu/SKILL.md` |
-| Colours and type | `src/app/global.css` |
+| The look | `src/app/global.css`, with the colours and classes of usetogu.com |
+| The front page | `src/app/page.tsx` |
 
 Before you open a pull request:
 
 ```sh
 pnpm types:check
 pnpm build
-pnpm check:api    # the spec names the same routes as https://usetogu.com/agents.md
 ```
 
 Corrections and clearer wording are welcome. For a larger change, open an issue first.
@@ -39,9 +40,7 @@ Corrections and clearer wording are welcome. For a larger change, open an issue 
 | `/docs/...` | The pages |
 | `/docs/<page>.md` | A page as markdown, also for `Accept: text/markdown` |
 | `/llms.txt`, `/llms-full.txt` | A list of the pages, and all of them in one file |
-| `/openapi.json` | The API |
 | `/skill.md` | The skill |
-| `/api/mcp` | An MCP server to list, read and search the docs |
 
 ## Deploy
 
