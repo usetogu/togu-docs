@@ -1,0 +1,39 @@
+---
+title: Fix an issue and verify it
+description: Go from what went wrong to a fix that a live run confirms.
+---
+
+Togu finds what stops agents and proposes a fix. It never changes your store: you, your developer or your own agent do that. Then a new run shows whether it worked.
+
+Reading the fixes needs an account. Verifying them needs a plan.
+
+<FixLoopDiagram />
+
+## 1. Pick an issue
+
+An issue says what goes wrong, in how many trials, and what to change. Start with the one that:
+
+- **happens in the most trials,** and with several assistants
+- **happens early.** An agent that can't open the product page never shows you what is wrong with the checkout
+
+## 2. Make the fix
+
+Make the change yourself, or let your own agent make it. If an agent does it, ask to see the change before it goes live.
+
+Fix one issue at a time if you want to know what helped. Fix several at once if you only want agents to get through.
+
+## 3. Verify it live
+
+When the fix is live, verify it. Togu runs the task again on your store.
+
+**Only a live run closes an issue as fixed.** Nobody can mark it as fixed by hand, and neither can an agent.
+
+One clean run is good news, not proof. A problem that shows up half the time stays hidden in one trial out of two, and in three trials in a row about one time in eight. [How sure we are](/docs/how-togu-works/metrics#has-it-changed) says how to read the change, and the [example](/docs/how-togu-works/example#6-verify-it) shows one that is clear beside one that isn't.
+
+## 4. Keep watching
+
+Stores change, and so do models. Put your most important tasks on a schedule, and Togu runs them by itself. The store's pass rate over time shows when something breaks.
+
+## Close what you won't fix
+
+Some issues you leave on purpose. Close them, and they no longer count as open. They don't count as fixed either.

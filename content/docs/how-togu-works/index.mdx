@@ -1,0 +1,43 @@
+---
+title: How Togu works
+description: From a task to a result, and the few words you will meet on the way.
+---
+
+AI agents don't do the same thing every time. One try tells you little, and an agent's own word that it succeeded tells you less. So Togu lets agents try the same task several times, records everything and grades what really happened.
+
+## From a task to a report
+
+<TaskToReportDiagram />
+
+1. **You start with a task:** what a shopper asks for, and what must be true for the purchase to be right.
+2. **Several assistants try it.** Each one tries several times, every way your store allows. Each try is a trial, and starts clean, as a new visitor.
+3. **Togu records each trial:** every step, and what was in the cart at the end.
+4. **Graders check the cart,** one criterion at a time. See [How a trial is graded](/docs/how-togu-works/grading).
+5. **Togu adds up the results** and says how sure it is. See [How sure we are](/docs/how-togu-works/metrics).
+6. **The report says what to fix.** You or your agent make the fix, and a new run shows whether it worked.
+
+[One example, start to finish](/docs/how-togu-works/example) goes through these steps with one task.
+
+## The words
+
+The pages, the API and MCP all use the same words.
+
+| Word | Meaning | At a shop |
+| --- | --- | --- |
+| Task | One test: an input and its success criteria | "Buy me two 12-packs of the lemon one", and what the cart must hold |
+| Trial | One assistant trying a task once, one way | One assistant tries it in the browser |
+| Run | The trials of one task that were started together | Every assistant, every way, several times |
+| Grader | Scores one success criterion or one fact | Is the quantity right? |
+| Transcript | The full record of a trial | Every page, click and answer |
+| Outcome | The final state when a trial ends | The cart |
+| Result | Passed, failed, unknown, or error | Failed: one 12-pack in the cart |
+| Evaluation suite | All tasks for one target | All tasks for your store |
+
+Two more words help you tell who is who:
+
+- **Assistant:** the AI app a shopper asks. Togu runs the model behind it, not the app itself.
+- **Agent:** the thing that buys. Togu's agent is the one that visits your store. Your agent is one of your own that uses Togu for you.
+
+## What Togu does not tell you
+
+Togu does not measure whether assistants recommend your store. Other services do that. Togu shows what happens once an agent has come to buy. [More limits](/docs/how-togu-works/limits), and what to do about them.

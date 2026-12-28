@@ -57,7 +57,7 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
   return {
     title: page.data.title,
     description: page.data.description,
-    alternates: { types: { 'text/markdown': `${page.url}.md` } },
+    alternates: { canonical: page.url, types: { 'text/markdown': `${page.url}.md` } },
     openGraph: {
       images: getPageImageUrl(page).url,
     },

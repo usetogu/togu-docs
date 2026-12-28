@@ -1,0 +1,36 @@
+---
+title: The agent at your store
+description: How Togu's agent buys, how you can recognise it, and why it never places an order.
+---
+
+Togu's agent is a real visitor to your store. It opens pages, fills carts and starts checkouts. It never places an order.
+
+## Ways to buy
+
+| Way | What the agent does | When |
+| --- | --- | --- |
+| Browser | Reads your pages, clicks and types, like a shopper | Always |
+| Store tools | Calls the tools your store offers to agents, with no browser | Your store has them |
+| Page tools | Opens your store in the browser and uses the tools a page offers (WebMCP) | A page offers them |
+
+## It never places an order
+
+Code stops the agent before the order is placed, whichever way it buys. This does not depend on the model following an instruction.
+
+## It says who it is
+
+- **Its browser signs every request** as Togu, with Web Bot Auth. Your store, or the bot protection in front of it, can check the signature.
+- **It never pretends to be someone else.** It does not claim to be another company's agent.
+- **It never dodges bot checks.** If your store turns it away, the trial ends there and the report says so.
+
+## What you will notice
+
+- **Several new visitors in a short time.** Every trial starts clean.
+- **Carts and started checkouts that nobody finishes.** They may show up in your analytics.
+- **A test buyer.** When the agent needs an address or another detail, a simulated shopper gives it one.
+
+The agent reaches public addresses only. It cannot test a store on `localhost` or behind a VPN.
+
+## If you did not ask for it
+
+Anyone can ask Togu to test a public store, so someone else may have started the run. Their report is private to them. To see what agents do at your store, [start a run of your own](/docs).

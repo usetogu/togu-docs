@@ -6,6 +6,12 @@ const withMDX = createMDX();
 const config = {
   reactStrictMode: true,
   output: 'standalone',
+  // The docs share usetogu.com with the product, which passes on /docs and nothing else. So all
+  // they serve is under it: the scripts and styles too.
+  assetPrefix: '/docs',
+  async redirects() {
+    return [{ source: '/', destination: '/docs', permanent: false }];
+  },
   async rewrites() {
     return [
       {

@@ -13,8 +13,7 @@ export default function proxy(request: NextRequest) {
   const result =
     isMarkdownPreferred(request) &&
     !/\.(md|txt)$/.test(pathname) &&
-    // the front page is the index of the docs
-    (pathname === '/' ? '/llms.txt' : rewriteDocs(pathname));
+    rewriteDocs(pathname);
 
   if (result) {
     return NextResponse.rewrite(new URL(result, request.nextUrl), {
