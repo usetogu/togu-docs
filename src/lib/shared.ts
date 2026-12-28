@@ -1,9 +1,9 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
 export const appName = 'Togu Docs';
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://docs.usetogu.com';
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://usetogu.com';
 export const docsRoute = '/docs';
-export const docsImageRoute = '/og/docs';
+export const docsImageRoute = '/docs/og';
 
 export const gitConfig = {
   user: 'usetogu',

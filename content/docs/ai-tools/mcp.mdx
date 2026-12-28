@@ -9,11 +9,31 @@ Togu's MCP server is at:
 https://usetogu.com/mcp
 ```
 
-It is a remote server that uses Streamable HTTP. When you connect, a browser page opens where you sign in to Togu and allow the app. The tools then work in your own account, so there is nothing to claim.
+It is a remote server that uses Streamable HTTP. When you connect, a browser page opens where you sign in to Togu and allow the app. The tools then work in your own account.
 
 ## Add it to your app
 
-<Tabs items={['Claude Code', 'Cursor', 'Other apps']}>
+<Tabs items={['ChatGPT', 'Claude', 'Claude Code', 'Cursor', 'Other apps']}>
+<Tab value="ChatGPT">
+
+1. In ChatGPT on the web, open **Plugins**.
+2. Select the plus button and choose **Add custom MCP server**.
+3. Give it a name, such as Togu, and enter `https://usetogu.com/mcp` as the server's address.
+4. Choose **OAuth** for the sign-in, create the plugin and install it.
+
+ChatGPT's menus change, and not every plan can add a server. [OpenAI's guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) has the current steps.
+
+</Tab>
+<Tab value="Claude">
+
+1. Open **Customize**, then **Connectors**.
+2. Select **Add**, then **Add custom connector**.
+3. Enter `https://usetogu.com/mcp` and continue. Keep the sign-in Claude detects.
+4. Select **Add**, then connect it.
+
+On a Team or Enterprise plan an owner adds the connector for everyone first. [Claude's guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) has the current steps.
+
+</Tab>
 <Tab value="Claude Code">
 
 ```sh
@@ -48,19 +68,21 @@ If your app cannot open a sign-in, send an account's key as a header instead: `A
 ## Try it
 
 ```text
-How are my stores doing on Togu?
+Run yourstore.com on Togu and tell me what the report says.
 ```
 
 ```text
-Run yourstore.com again on Togu, then compare it with the last report.
+Which issues are open on yourstore.com? Show me the trials behind the biggest one.
+```
+
+```text
+Write an eval for yourstore.com on Togu: a shopper wants two 12-packs of the lemon one. Show me the criteria before you run it.
 ```
 
 ## Tools
 
-Your app lists the tools and their arguments once it is connected: the server describes them itself. They start runs, read reports and the account, run a store again, and manage schedules and a store's own requests.
-
-A tool that starts a run again asks the agent to confirm that you asked for it.
+Your app lists the tools and what each one does once it is connected. They cover the whole of Togu: stores, tasks, runs, trials and issues. No tool pays or changes a plan.
 
 ## Disconnect
 
-Remove the app on the [People page](https://usetogu.com/dashboard/people). It stops working at once.
+Remove the app on the People page of your account. It stops working at once.

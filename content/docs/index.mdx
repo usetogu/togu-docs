@@ -1,41 +1,37 @@
 ---
 title: Getting started
-description: Get a store's first report with your own AI agent or on the website.
+description: Get a first report on your store, on the website or with your own agent.
 ---
 
-Togu sends an AI agent to shop at your store and reports whether AI assistants recommend it, whether the right product reached checkout and what the attempts cost. Togu's agent stops before paying, so no order is placed.
+Togu sends AI agents to shop at your store. It tells you whether they get the job done, how sure we are, and what to fix. The agents never place an order.
 
-A store's first run is free and needs no account. It takes a few minutes.
+Your first run is free, and its report is private. There are two ways to start.
 
-## Start with your own agent
+## Paste your store
 
-Copy this prompt into an agent of yours that can send web requests, such as a coding agent:
+1. Open [usetogu.com](https://usetogu.com) and enter your store's address, like `yourstore.com`.
+2. Watch the results come in. You can open each one as soon as it is finished.
+3. Sign in with your email to save the report to your account and read the fixes.
+
+## Or let your agent do it
+
+Copy this prompt into an agent that can send web requests, such as a coding agent:
 
 ```text
-Read https://usetogu.com/agents.md and follow it to get a Togu report for each of my stores. When the reports are finished, tell me what they say and give me the link that puts them in my account. If I have not named the stores, ask me for their addresses first.
+Read https://usetogu.com/agents.md and follow it to get a Togu report for my store. When the report is finished, tell me what it says and give me the link that saves it to my account. If I have not named the store, ask me for its address first.
 ```
 
-Your agent makes an account of its own, starts the runs and reads the reports. You sign in only at the end, to keep them. For a chat app, [connect Togu over MCP](/docs/ai-tools/mcp) instead.
+The agent starts the run, reads the report and gives you a private link. Open the link and sign in to keep the report.
 
-## Start on the website
+If you work in a chat app that takes MCP servers, [connect Togu](/docs/ai-tools/mcp) instead. You sign in once, and the app works in your account.
 
-1. Open [usetogu.com](https://usetogu.com) and enter the store's address, like `yourstore.com`. If the store already has a report, you get that one and no new run starts.
-2. Wait for the run. The page shows what it is doing, and you can close it and come back to the same address.
-3. Read the report. Each finding is one sentence with its evidence beneath, and the report says how it counted.
-4. To read the fixes, sign in from the report and save the store to your account. Signing in is a link sent to your email. There is no password.
+## What you get
 
-<Callout title="Reports are public">
-Anyone with a report's address can read its findings and evidence, screenshots included. Only the fixes are kept for the store's account.
-</Callout>
-
-## Start with the API
-
-The API is described in one place, by Togu itself: [usetogu.com/agents.md](https://usetogu.com/agents.md). It is written for an agent and short enough for a person: the requests, the limits and what each error means.
+A report starts with the answer in one sentence. Below it you find how sure we are, what to fix, and the proof: every trial, step by step. [Read a report](/docs/guides/read-a-report) goes through it.
 
 ## Next steps
 
-- **[See what happens inside a run](/docs/how-a-run-works):** the steps, why it never pays and how much to read into one run.
-- **[See whether a fix worked](/docs/guides/run-again):** run the store again and compare before and after.
-- **[Test what your shoppers ask for](/docs/guides/your-own-requests):** add shopping requests of your own.
-- **[Share the reports](/docs/guides/accounts):** add colleagues, and take over what an agent made.
-- **[Connect your agent](/docs/ai-tools):** a prompt, MCP and a skill.
+- **[Read a report](/docs/guides/read-a-report):** what to look at first, and how much to believe.
+- **[Write your own evals](/docs/guides/your-own-evals):** test what your shoppers really ask for.
+- **[Fix an issue and verify it](/docs/guides/fix-and-verify):** make a change and prove that it worked.
+- **[How Togu works](/docs/how-togu-works):** the few words you need, and how they fit together.

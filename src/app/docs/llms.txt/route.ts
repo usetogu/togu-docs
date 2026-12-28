@@ -6,8 +6,8 @@ export const revalidate = false;
 const ALSO = `
 ## Also
 
-- [Every page in one file](/llms-full.txt)
-- [The skill for coding agents](/skill.md)
+- [Every page in one file](/docs/llms-full.txt)
+- [The skill for coding agents](/docs/skill.md)
 - [The API, its limits and the steps for an agent, served by Togu itself](https://usetogu.com/agents.md)
 `;
 

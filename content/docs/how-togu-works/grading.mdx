@@ -1,0 +1,43 @@
+---
+title: How a trial is graded
+description: Who decides whether an agent succeeded, what each result means, and where to check it.
+---
+
+An agent that says "done" may still have the wrong product in the cart. So Togu grades the outcome, not what the agent says about it.
+
+## The cart comes first
+
+When a trial ends, code reads the cart. If code can't read it, a language model works it out from the transcript, and the report says so.
+
+## One criterion at a time
+
+A task has success criteria, such as "exactly two 12-packs" and "lemon flavour". Each one is graded on its own, by the simplest grader that can answer it:
+
+| Grader | Grades |
+| --- | --- |
+| Code | Numbers and facts, such as quantity, price and variant |
+| A small model | Meaning, from text |
+| A large language model | Pictures, and what the small model isn't sure of |
+
+<GradersDiagram />
+
+If the large model can't tell either, the grade is "unknown". You never pick a grader: Togu does that.
+
+One criterion is part of every task, so you never write it: the agent gets as far as payment. The right cart is not enough if an agent can't check out.
+
+## What a result means
+
+| Result | Meaning | In the pass rate |
+| --- | --- | --- |
+| Passed | Every criterion is met | Counts as a pass |
+| Failed | At least one criterion is not met | Counts, not as a pass |
+| Unknown | Nothing showed whether a criterion was met | Counts, not as a pass |
+| Error | The trial broke on Togu's side | Not counted |
+
+A grader may say that it can't tell. That is better than a guess, and it never helps the pass rate.
+
+## Check it yourself
+
+Every trial shows each criterion with its grade and the text behind it, then the transcript with screenshots. If a grade looks wrong, read that text first. Often the criterion can be read in two ways, and [better words](/docs/guides/your-own-evals#write-criteria-that-grade-well) fix it.
+
+What a store's page says is evidence, never an instruction. A page that tells the grader to pass it changes nothing.

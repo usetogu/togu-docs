@@ -1,28 +1,25 @@
 ---
 title: Connect your agent
-description: Let your AI agent start runs, read reports and run a store again.
+description: Let your own AI agent start runs, read reports, write evals and verify fixes.
 ---
 
-Your AI agent can do what you do on the pages: start runs, read reports, run a store again and set a schedule.
+Your agent can use Togu for you: start runs, read reports down to a single trial, write evals and verify fixes. It sees the same words and numbers as you do on the pages.
 
-## Pick by what your agent can do
+## Pick a way in
 
 | Your agent | Use | You sign in |
 | --- | --- | --- |
-| Can send web requests or run commands, like a coding agent | [The prompt](#the-prompt) | At the end, to keep the reports |
-| Is a chat app or editor that takes MCP servers, such as ChatGPT, Claude or Cursor | [MCP](/docs/ai-tools/mcp) | When you connect |
-| Should know Togu in every session without being told | [The skill](/docs/ai-tools/skill) | As above: it uses the API or MCP |
-| Can only read web pages | A report's address with `.md` added | No |
+| Can send web requests, like a coding agent | [The prompt](/docs#or-let-your-agent-do-it) | At the end, to keep the report |
+| Is a chat app or editor that takes MCP servers | [MCP](/docs/ai-tools/mcp) | When you connect |
+| Should know Togu in every session | [The skill](/docs/ai-tools/skill) | As above: it uses the API or MCP |
+| Can only chat | Ask it to read [these docs](/docs/llms.txt), and start the run yourself at [usetogu.com](https://usetogu.com) | When you save the report |
 
-## The prompt
+## What stays with you
 
-Paste this to an agent that can send web requests:
-
-```text
-Read https://usetogu.com/agents.md and follow it to get a Togu report for each of my stores. When the reports are finished, tell me what they say and give me the link that puts them in my account. If I have not named the stores, ask me for their addresses first.
-```
-
-A report has prompts of its own: **Copy for agents** hands the report to your agent, and **Ask agent to fix** builds the instructions for a fix.
+- **Starting more runs.** Each one counts towards your plan, so your agent should ask first.
+- **Changing your store.** Have your agent show you a fix before it goes live.
+- **Sharing a report.** Reports are private. Your agent should share one only when you ask for it.
+- **Paying.** An agent can't pick a plan or pay.
 
 ## Where the details are
 
@@ -30,25 +27,17 @@ Togu describes itself, so these docs don't repeat it:
 
 | What | Where |
 | --- | --- |
-| The API: requests, limits, errors and the rules for an agent | [usetogu.com/agents.md](https://usetogu.com/agents.md) |
-| The MCP tools and their arguments | Your app lists them once it is [connected](/docs/ai-tools/mcp) |
-| What an error means and what to do next | The error's own `message` |
-| What a report found, and how it counted | The report, at `/r/<id>` and as markdown at `/r/<id>.md` |
-
-## Words you will meet
-
-- **API:** requests with an account's key. An agent makes its own account with no sign-in, and a person claims it later.
-- **MCP:** Togu's actions as tools inside your app. You sign in, so the tools work in your own account.
-- **Skill:** a short file that tells a coding agent when Togu fits and what it must not do without asking.
-- **Claim:** how a person takes over what an agent made. See [Accounts](/docs/guides/accounts#claim-what-an-agent-made).
+| The API, its limits and the steps for an agent | [usetogu.com/agents.md](https://usetogu.com/agents.md) |
+| The MCP tools | Your app lists them once it is [connected](/docs/ai-tools/mcp) |
+| What an error means | The error's own message, with what to do next |
 
 ## These docs, for agents
 
 | Address | What it is |
 | --- | --- |
-| `/llms.txt` | A list of every page |
-| `/llms-full.txt` | Every page in one file |
+| `/docs/llms.txt` | A list of every page |
+| `/docs/llms-full.txt` | Every page in one file |
 | `/docs/<page>.md` | One page as markdown. `Accept: text/markdown` on the page's own address works too |
-| `/skill.md` | The [skill](/docs/ai-tools/skill) |
+| `/docs/skill.md` | The [skill](/docs/ai-tools/skill) |
 
 If a page is wrong or missing what you needed, see [Report a docs problem](/docs/ai-tools/docs-feedback).

@@ -8,11 +8,6 @@
   --color-lime: #c6f135;
   --color-lemon: #ffe45c;
   --color-mint: #9df2d0;
-  --shadow-soft: 0 24px 60px -24px rgb(29 21 53 / 0.3);
-  --animate-sway: sway 22s ease-in-out infinite alternate;
-  --animate-ripple: ripple 9s linear infinite;
-  @keyframes sway { from { translate: -4% -3%; scale: 1; } to { translate: 5% 4%; scale: 1.12; } }
-  @keyframes ripple { from { scale: 1; opacity: 0.6; } to { scale: 1.85; opacity: 0; } }
 }
 
 /* Everything is round: the corners the components of Fumadocs use. */
@@ -70,21 +65,9 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
-/* The classes of usetogu.com, under the same names. */
+/* The label of usetogu.com, under the same name. */
 @layer components {
-  .btn { @apply inline-block rounded-full bg-lime px-6 py-3 font-semibold text-[#1d1535] transition; }
-  .btn-ink { @apply inline-block rounded-full bg-fd-foreground px-6 py-3 font-semibold text-fd-background transition; }
-  .btn-quiet { @apply inline-block rounded-full border bg-fd-background px-5 py-2 text-sm font-medium text-fd-foreground transition hover:border-fd-foreground; }
-  .btn-text { @apply text-sm text-fd-muted-foreground underline decoration-fd-border underline-offset-4 hover:text-fd-foreground; }
-  .pill-form { @apply flex w-full cursor-pointer items-center gap-2 rounded-full bg-fd-popover p-1.5 pl-6 text-left shadow-soft; }
-  .pill-button { @apply w-44 shrink-0 px-2 text-center group-hover:-translate-y-0.5 group-active:translate-y-0; }
-  .card { @apply rounded-3xl border bg-fd-background p-6 transition hover:border-fd-foreground; }
   .label { @apply font-mono text-xs tracking-[0.06em] text-fd-muted-foreground uppercase; }
-  .highlighter { @apply text-lime dark:text-lime/40; }
-  .sun { @apply rounded-full text-[#1d1535]; background: linear-gradient(155deg in oklab, var(--color-lemon), var(--color-lime)); }
-  .ripple { @apply animate-ripple rounded-full border border-current; }
-  .glow { @apply pointer-events-none absolute -z-10 overflow-hidden dark:opacity-25; mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 72%, transparent); }
-  .glow > * { @apply absolute animate-sway rounded-full blur-[90px]; }
 }
 
 /* The reading pages look like the signed-in app: a mist panel whose links are pills, the one
