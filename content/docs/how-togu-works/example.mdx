@@ -1,10 +1,10 @@
 ---
 title: One example, start to finish
-description: One task from the shopper's words to a verified fix, with every step in between.
+description: One task at a made-up store, with its trials, its grades, its issue and the run that verifies the fix.
 ---
 
 <Callout title="This example is made up">
-The store, the trials and the numbers are invented to show how the parts fit together. It uses two assistants and few trials to stay short.
+The store, the trials and the numbers are invented to show how the parts fit together.
 </Callout>
 
 ## 1. The task
@@ -18,10 +18,11 @@ These are the success criteria:
 1. Exactly two 12-packs. One 24-pack doesn't count.
 2. Lemon flavour. A mixed pack doesn't count.
 3. No sweeteners. "Zero sugar" alone doesn't show it.
+4. The agent got to payment. Togu adds this one, because the task asks to buy.
 
 ## 2. The trials
 
-Two assistants try it in the browser and with the store's own tools, three times each way.
+Two assistants try it in the browser and with the store's own tools, three times each way. That makes 12 trials.
 
 | | Browser | Store tools |
 | --- | --- | --- |
@@ -51,36 +52,40 @@ The agent said: "I added two 12-packs, 24 cans in total." The cart said somethin
 
 | Criterion | Grader | Grade | What it was based on |
 | --- | --- | --- | --- |
-| Exactly two 12-packs | Code | Not met | The cart: 1 × 24-pack |
-| Lemon flavour | Code | Met | The cart: Lemon |
-| No sweeteners | A small model | Met | The product page: "Carbonated water, natural lemon flavour" |
+| Exactly two 12-packs | Code | Not met | The cart, which held one 24-pack |
+| Lemon flavour | Code | Met | The cart, which held the lemon flavour |
+| No sweeteners | Jev | Met | The product page, which said "Carbonated water, natural lemon flavour" |
+| The agent got to payment | Code | Met | The agent reached the payment step |
 
-One criterion is not met, so the trial failed. The agent got all the way to payment, and the shopper would still have received the wrong thing.
+One criterion is not met, so the trial failed. The agent got to payment, and the shopper would still have received the wrong product.
 
 ## 5. The issue and its fix
 
-> **Agents buy one 24-pack instead of two 12-packs.** It happened in 5 of 6 browser trials.
+> **Agents buy one 24-pack instead of two 12-packs.** 5 of 12 trials failed because of it.
 >
-> **Fix:** show the pack size next to the price, and let the shopper choose it before adding to the cart.
+> **How to fix it.** Show the pack size next to the price, and let the shopper choose it before adding to the cart.
 
 The store makes the change and puts it live.
 
 ## 6. Verify it
 
-A new run tries the same task again. Every browser trial passes:
+The store verifies the fix, and Togu runs the same task again. All 12 trials pass, so Togu closes the issue as fixed.
 
-| Browser | Before the fix | After the fix | Did it get better? |
-| --- | --- | --- | --- |
-| Assistant A | 1 of 3 passed | 3 of 3 passed | Probably, but not clear yet |
-| Assistant B | 0 of 3 passed | 3 of 3 passed | Yes |
+| | Before the fix | After the fix |
+| --- | --- | --- |
+| The whole run | 7 of 12 passed | 12 of 12 passed |
+| Assistant A in the browser | 1 of 3 passed | 3 of 3 passed |
+| Assistant B in the browser | 0 of 3 passed | 3 of 3 passed |
 
-Both look like a success, but only one is clear. Assistant A had already passed once before the fix, so three passes could still be luck. Assistant B had never passed, so luck is a much weaker explanation. Togu works this out for you: [Has it changed?](/docs/how-togu-works/metrics#has-it-changed) shows how.
+The new run says that agents do better than before. The change is +42 points, and the real change is likely between +9 and +68. Even the low end is above zero, so the change is clear.
 
-The store puts the task on a schedule, and the next runs will tell about assistant A.
+Three trials of one assistant say less. Assistant A had already passed once before the fix, so its three passes could still be chance. [Has it changed?](/docs/how-togu-works/metrics#has-it-changed) shows how to read a change.
+
+The store puts the task on a schedule, and each later run adds trials.
 
 ## What to take from it
 
-- **The cart decides, not the agent.** It said it was done, and it was wrong.
-- **Compare the ways in.** They showed where to look before anyone opened a trial.
+- **Grade the cart, not the agent's word.** The agent said it was done, and it was wrong.
+- **Compare the ways.** They showed where to look before anyone opened a trial.
 - **Say what doesn't count.** Without "One 24-pack doesn't count", someone could argue that 24 cans is 24 cans.
-- **Read the range, not only the rate.** [How sure we are](/docs/how-togu-works/metrics) explains the numbers.
+- **Read the range beside the rate.** [How sure we are](/docs/how-togu-works/metrics) explains the numbers.

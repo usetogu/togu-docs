@@ -1,16 +1,17 @@
 # togu-docs
 
-The public documentation of Togu, for people and agents: Fumadocs on Next.js. What is where is in [README.md](README.md).
+This is the public documentation of Togu, for people and agents. It is built with Fumadocs on Next.js. [README.md](README.md) says what is where.
 
 ## Rules
 
 - **This repository is public.** Nothing from the private repositories goes in beyond what a user can see: no infrastructure, analytics, prompts, model names or plans.
 - **Say only what the product does.** Check a claim against the live service or its code. If you cannot check it, leave it out.
-- **The product describes itself, and these docs link there.** The API, its limits and the steps for an agent are at `https://usetogu.com/agents.md`. The MCP server lists its own tools. An error says what to do in its message. A report says what it found and how it counted. Never copy a route, a tool, an error code, a limit, a duration or a prompt into a page or the skill: a copy is wrong the day the service changes. If a page needs one, the product is missing a sentence: say so, and add it there.
+- **The product describes itself, and these docs link there.** The API, its limits and the steps for an agent are at `https://usetogu.com/agents.md`. The MCP server lists its own tools. An error says what to do in its message. A run says what it found and how it counted. Never copy a route, a tool, an error code, a limit, a duration or a prompt into a page or the skill. A copy is wrong the day the service changes. If a page needs one, the product is missing a sentence. Say so, and add it there.
 - **A page earns its place by saying what the product cannot say about itself:** which way in to pick, how the steps fit together, what a person decides.
 - **The thing that buys is "the agent"**, or "Togu's agent" where the reader has an agent of their own. Never "AI shopper", "the shopper" or another name for it. A shopper is a person, the one who asks an assistant to buy.
-- **Voice:** plain words, short sentences, the hard part first. Say "the agent bought the wrong product 2 of 3 times", not "suboptimal outcomes".
-- Every page reads well as markdown on its own: an agent gets it without the site around it.
+- **A run is a "run"**, never a "report". The product's words are in the table of `content/docs/how-togu-works/index.mdx`, and every page uses those.
+- **Voice.** Use plain words and short sentences, and put the hard part first. Say "the agent bought the wrong product 2 of 3 times", not "suboptimal outcomes".
+- Every page reads well as markdown on its own, because an agent gets it without the site around it.
 
 ## Checks
 

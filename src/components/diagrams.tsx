@@ -37,13 +37,13 @@ const TRIALS = [
   { assistant: 'Assistant C', marks: '✕✓✕' },
 ];
 
-export function TaskToReportDiagram() {
+export function TaskToRunDiagram() {
   return (
-    <Figure caption="One task becomes many trials. Every trial is graded on its own, and the report adds them up. ✓ passed, ✕ failed.">
+    <Figure caption="One task becomes many trials. Graders check every trial on its own, and the run adds the results up. A tick is a pass and a cross is a fail.">
       <div className="flex flex-col gap-2 @lg:flex-row">
-        <Box title="Task" note="What a shopper asks for, and what counts as right" className="@lg:flex-1 @lg:self-center" />
+        <Box title="Task" note="What a shopper asks for, and the criteria for a pass" className="@lg:flex-1 @lg:self-center" />
         <Arrow />
-        <Box title="Trials" note="Shop, read the cart, grade it" className="@lg:flex-[1.4]">
+        <Box title="Trials" note="The agent shops, and graders check each criterion" className="@lg:flex-[1.4]">
           <ul className="mt-3 space-y-1.5">
             {TRIALS.map(({ assistant, marks }) => (
               <li key={assistant} className="flex items-center justify-between gap-3 text-sm">
@@ -58,7 +58,7 @@ export function TaskToReportDiagram() {
           </ul>
         </Box>
         <Arrow />
-        <Box title="Report" note="How often it worked, how sure we are and what to fix" className="@lg:flex-1 @lg:self-center" />
+        <Box title="Run" note="How often it worked, how sure that is and what to fix" className="@lg:flex-1 @lg:self-center" />
       </div>
     </Figure>
   );
@@ -66,8 +66,8 @@ export function TaskToReportDiagram() {
 
 const GRADERS = [
   { question: 'A number or a fact', grader: 'Code', next: null },
-  { question: 'Meaning, in text', grader: 'Small model', next: 'Not sure? The large model grades it' },
-  { question: 'A picture', grader: 'Large language model', next: 'Can’t tell? The grade is “unknown”' },
+  { question: 'Meaning, in text', grader: 'Jev, a small model', next: "If Jev isn't sure, the LLM grades it" },
+  { question: 'A picture', grader: 'An LLM', next: 'If the LLM can\'t tell, the grade is "can\'t tell"' },
 ];
 
 export function GradersDiagram() {
@@ -131,13 +131,13 @@ export function RangesDiagram() {
 const LOOP = [
   { title: 'Find', note: 'Togu shows what stops agents' },
   { title: 'Fix', note: 'You or your agent change the store' },
-  { title: 'Verify', note: 'A live run tries it again' },
+  { title: 'Verify', note: 'A run on the live store tries it again' },
   { title: 'Watch', note: 'A schedule keeps testing' },
 ];
 
 export function FixLoopDiagram() {
   return (
-    <Figure caption="Only the live run closes an issue as fixed.">
+    <Figure caption="Only a run closes an issue as fixed.">
       <ol className="flex flex-col gap-2 @lg:flex-row">
         {LOOP.map(({ title, note }, n) => (
           <li key={title} className="contents">
@@ -147,7 +147,7 @@ export function FixLoopDiagram() {
         ))}
       </ol>
       <p className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-dashed px-4 py-2 text-center text-sm">
-        <span aria-hidden="true">↺</span> Still there, or something new? Go round again.
+        If the issue is still there, or a new one shows up, start again at Find.
       </p>
     </Figure>
   );

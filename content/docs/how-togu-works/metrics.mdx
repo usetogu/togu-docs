@@ -1,13 +1,13 @@
 ---
 title: How sure we are
-description: Pass rate, its likely range, pass@k, pass^k and change over time, in plain words.
+description: Pass rate, its likely range, pass@k, pass^k and the change between two runs, in plain words.
 ---
 
-Three passes out of three looks perfect. It isn't proof: the real pass rate could still be as low as 44%. That is why every rate in Togu comes with a range.
+Three passes out of three looks perfect. It isn't proof. The real pass rate could still be as low as 44%. So every pass rate in Togu comes with a range.
 
 ## Pass rate and its range
 
-The **pass rate** is the share of trials that passed. The **range** beside it is a 95% interval: the real rate is probably somewhere inside it.
+The **pass rate** is the share of trials that passed. The **range** beside it is a 95% interval. The real rate is probably inside it.
 
 | Passed | Pass rate | Likely between |
 | --- | --- | --- |
@@ -19,11 +19,13 @@ The **pass rate** is the share of trials that passed. The **range** beside it is
 
 <RangesDiagram />
 
-More trials make the range narrower: 9 of 10 and 27 of 30 are both 90%, but the second says much more. These are Wilson intervals, which stay honest when there are only a few trials.
+More trials make the range narrower. 9 of 10 and 27 of 30 are both 90%, but the first range is 38 points wide and the second is 23.
+
+Togu uses Wilson intervals. The usual formula fails with few trials. For 3 of 3 it would give a range of 100 to 100%.
 
 ### Try it yourself
 
-Move the sliders to see how the range changes. Keep the share the same and add trials: the range gets narrower.
+Move the sliders to see how the range changes. Keep the share the same and add trials, and the range gets narrower.
 
 <TryRangeDiagram />
 
@@ -31,28 +33,29 @@ Move the sliders to see how the range changes. Keep the share the same and add t
 
 Two numbers say how reliable an agent is over several tries. Here *k* is the number of tries.
 
-- **pass@k** is the chance that at least one of them passes. It tells you whether agents can do the task at all.
-- **pass^k** is the chance that all of them pass. It tells you whether a shopper can rely on it.
+- **pass@k** is the chance that at least one of the tries passes. It tells you whether agents can do the task at all.
+- **pass^k** is the chance that all of the tries pass. It tells you whether a shopper can rely on agents to do the task.
 
-They can be far apart. With a pass rate of 67% and three tries, pass@k is 96% and pass^k is 30%: agents can do it, but you can't count on it.
+They can be far apart. With a pass rate of 67% and three tries, pass@k is 96% and pass^k is 30%. Agents can do the task, but a shopper can't rely on them.
 
 ## Has it changed?
 
-The report compares a run with an earlier one. The change is the new pass rate minus the old one, in **percentage points**: from 20% to 80% is +60 points.
+A run's statistics compare it with the run before. The change is the new pass rate minus the old one, in **percentage points**. A rise from 20% to 80% is +60 points.
 
 A change has a range too, because both pass rates do:
 
 | Before | After | Change | The real change is likely | What it means |
 | --- | --- | --- | --- | --- |
-| 2 of 10 (20%) | 8 of 10 (80%) | +60 points | Between +16 and +80 | It got better |
-| 3 of 10 (30%) | 5 of 10 (50%) | +20 points | Between −20 and +53 | Not clear |
+| 2 of 10 (20%) | 8 of 10 (80%) | +60 points | Between +16 and +80 | Agents do better |
+| 3 of 10 (30%) | 5 of 10 (50%) | +20 points | Between −20 and +53 | No clear change |
 
-In the first row, even the low end is above zero, so agents do better than before. In the second, the range goes from worse (−20) to better (+53). It could be either, so the report says that the change isn't clear.
+In the first row, even the low end is above zero, so agents do better than before. In the second row, the range includes zero. The real change could be for the worse or for the better, so the run says that it can be chance.
 
-- **Only like is compared with like:** the same task, assistant and way in.
+- **Togu compares only like with like.** It compares only the assistants and ways that both runs tried.
+- **A changed task starts a new comparison.** Runs from before the change asked for something else.
 - **A few trials show only big changes.** To see a small one, collect more runs before you decide.
 - **A change is not a cause.** Models change and so does your store. Change one thing at a time if you want to know what helped.
 
 ## How far they got
 
-The report also counts how many trials reached each step, from opening the store to payment. The step where most of them drop out is a good place to start looking.
+A run's statistics also count how many trials reached each step, from opening the store to payment. Start looking at the step where the most trials stopped.

@@ -1,7 +1,7 @@
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
-import { FixLoopDiagram, GradersDiagram, RangesDiagram, TaskToReportDiagram } from './diagrams';
+import { FixLoopDiagram, GradersDiagram, RangesDiagram, TaskToRunDiagram } from './diagrams';
 import { TryRangeDiagram } from './try-range';
 import type { MDXComponents } from 'mdx/types';
 
@@ -15,7 +15,7 @@ export function getMDXComponents(components?: MDXComponents) {
     FixLoopDiagram,
     GradersDiagram,
     RangesDiagram,
-    TaskToReportDiagram,
+    TaskToRunDiagram,
     TryRangeDiagram,
     ...components,
   } satisfies MDXComponents;

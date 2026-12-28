@@ -1,9 +1,9 @@
 ---
 title: Connect over MCP
-description: Add Togu to ChatGPT, Claude, Cursor or another app that speaks MCP.
+description: Add Togu to ChatGPT, Claude, Codex, Cursor or another app that speaks MCP.
 ---
 
-Togu's MCP server is at:
+Togu has a server for MCP, the Model Context Protocol. Its address is:
 
 ```text
 https://usetogu.com/mcp
@@ -13,7 +13,7 @@ It is a remote server that uses Streamable HTTP. When you connect, a browser pag
 
 ## Add it to your app
 
-<Tabs items={['ChatGPT', 'Claude', 'Claude Code', 'Cursor', 'Other apps']}>
+<Tabs items={['ChatGPT', 'Claude', 'Claude Code', 'Codex', 'Cursor', 'Other apps']}>
 <Tab value="ChatGPT">
 
 1. In ChatGPT on the web, open **Plugins**.
@@ -43,6 +43,19 @@ claude mcp add --transport http togu https://usetogu.com/mcp
 Then type `/mcp` in Claude Code to sign in.
 
 </Tab>
+<Tab value="Codex">
+
+```sh
+codex mcp add togu --url https://usetogu.com/mcp
+```
+
+```sh
+codex mcp login togu
+```
+
+The second command opens the page where you sign in.
+
+</Tab>
 <Tab value="Cursor">
 
 Add this to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for all projects:
@@ -63,26 +76,26 @@ Look for remote MCP servers, custom connectors or custom apps in the app's setti
 </Tab>
 </Tabs>
 
-If your app cannot open a sign-in, send an account's key as a header instead: `Authorization: Bearer togu_...`. [usetogu.com/agents.md](https://usetogu.com/agents.md) says how an agent gets one.
+If your app cannot open a sign-in, send an account's key as a header instead: `Authorization: Bearer togu_...`. [usetogu.com/agents.md](https://usetogu.com/agents.md) says how an agent gets a key.
 
 ## Try it
 
 ```text
-Run yourstore.com on Togu and tell me what the report says.
+Run yourstore.com on Togu and tell me what the run says.
 ```
 
 ```text
-Which issues are open on yourstore.com? Show me the trials behind the biggest one.
+Which issues are open on yourstore.com? Show me the trials behind the worst one.
 ```
 
 ```text
-Write an eval for yourstore.com on Togu: a shopper wants two 12-packs of the lemon one. Show me the criteria before you run it.
+Write an eval for yourstore.com on Togu. A shopper wants two 12-packs of the lemon one. Show me the criteria before you run it.
 ```
 
 ## Tools
 
-Your app lists the tools and what each one does once it is connected. They cover the whole of Togu: stores, tasks, runs, trials and issues. No tool pays or changes a plan.
+Once your app is connected, it lists the tools and what each one does. They cover stores, tasks, runs, trials, issues, schedules and checks. No tool pays or changes the plan.
 
 ## Disconnect
 
-Remove the app on the People page of your account. It stops working at once.
+Remove the app on the Agents page of your account. It stops working at once. Only the person who connected an app can remove it.

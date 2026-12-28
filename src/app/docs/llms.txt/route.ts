@@ -9,6 +9,7 @@ const ALSO = `
 - [Every page in one file](/docs/llms-full.txt)
 - [The skill for coding agents](/docs/skill.md)
 - [The API, its limits and the steps for an agent, served by Togu itself](https://usetogu.com/agents.md)
+- [The skill that fixes an issue at a store, served by Togu itself](https://usetogu.com/fix.md)
 `;
 
 export async function GET() {

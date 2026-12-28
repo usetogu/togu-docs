@@ -1,10 +1,10 @@
 # togu-docs
 
-The documentation of [Togu](https://usetogu.com), for people and for agents. Togu sends AI agents to shop at an online store and reports whether they get the job done, how sure that is and what to fix.
+The documentation of [Togu](https://usetogu.com), for people and for agents. Togu sends AI agents to shop at an online store and shows whether they get the job done, how sure that is and what to fix.
 
-Every page is written once and served as a page and as markdown.
+Every page has one source, and the site serves it as a page and as markdown.
 
-Togu describes itself: its API at [usetogu.com/agents.md](https://usetogu.com/agents.md), its MCP tools in the server's own list, an error in its message and a report in the report. These docs link there and copy none of it, so there is one place to change.
+Togu describes itself: its API at [usetogu.com/agents.md](https://usetogu.com/agents.md), its MCP tools in the server's own list, an error in its message and a run in the run. These docs link there and copy none of it, so there is one place to change.
 
 ## Run it
 
@@ -50,11 +50,11 @@ docker build -t togu-docs --build-arg NEXT_PUBLIC_SITE_URL=https://usetogu.com .
 docker run -p 3000:3000 togu-docs
 ```
 
-`NEXT_PUBLIC_SITE_URL` is the address the site is served at. It is read when the site is built.
+`NEXT_PUBLIC_SITE_URL` is the address the site is served at. The build reads it.
 
-Everything is served under `/docs`, scripts and images too, so the docs can share a domain with another site: that site passes `/docs` and all below it on to this one. `/` goes to `/docs`.
+Everything is served under `/docs`, scripts and images too, so the docs can share a domain with another site. That site passes `/docs` and all below it on to this one. `/` goes to `/docs`.
 
-If a shared cache or CDN stores `/docs` pages, make it vary by the `Accept` header, or don't cache them: the same address answers with a page or with markdown, and Next.js drops `Accept` from `Vary`.
+If a shared cache, such as a content delivery network, stores `/docs` pages, make it vary by the `Accept` header, or don't cache them. The same address answers with a page or with markdown, and Next.js drops `Accept` from `Vary`.
 
 ## Licence
 
