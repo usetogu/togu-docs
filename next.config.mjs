@@ -18,6 +18,7 @@ const config = {
         ['/docs/how-togu-works/site-checks', '/docs/how-togu-works/checks'],
         ['/docs/guides/eval-ideas', '/docs/guides/your-own-evals'],
         ['/docs/ai-tools/skill', '/docs/ai-tools'],
+        ['/docs/how-togu-works/example', '/docs/examples/fix-a-wrong-pack-size'],
       ].flatMap(([from, to]) => [
         { source: from, destination: to, permanent: true },
         { source: `${from}.md`, destination: `${to}.md`, permanent: true },

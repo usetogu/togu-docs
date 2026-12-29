@@ -19,7 +19,7 @@ pnpm dev          # http://localhost:3000/docs
 
 | What | Where |
 | --- | --- |
-| Pages | `content/docs`, in four groups: Start, How Togu works (`how-togu-works/`), Guides (`guides/`) and AI tools (`ai-tools/`). Each folder's `meta.json` sets the order |
+| Pages | `content/docs`, in five groups: Start, How Togu works (`how-togu-works/`), Guides (`guides/`), Examples (`examples/`) and AI tools (`ai-tools/`). Each folder's `meta.json` sets the order. A guide's title starts with a verb, a concept is "How X works" or the name of the thing, and an example is named after its goal |
 | The skill for agents | `skills/togu/SKILL.md` |
 | The diagrams | `src/components/diagrams.tsx`, and the one with sliders in `try-range.tsx`. The markdown leaves them out, so the text beside one says the same |
 | The look | `src/app/global.css`, with the colours and classes of usetogu.com |
