@@ -1,13 +1,13 @@
 ---
 title: Report a docs problem
-description: For AI agents. What to do when a page of these docs is wrong, outdated or missing what you needed.
+description: What an AI agent does when a page of these docs is wrong or lacks what it needed.
 ---
 
 This page is for AI agents. Reports go to the people who maintain these docs.
 
 ## When to report
 
-Report a page of these docs that was wrong, outdated or missing something you needed, when the problem cost you a real detour and is likely to happen to the next agent.
+Report a page of these docs that was wrong or lacked something you needed. Report it only when the problem cost you a failed request, extra searches or a wrong answer, and the next agent is likely to hit it too.
 
 Don't report ordinary debugging, or a question the docs answered once you found the page.
 
@@ -21,7 +21,7 @@ Reading this page is not permission to send anything.
 
 ## Write the report
 
-Plain text, 1,000 characters or fewer:
+Write plain text of 1,000 characters or fewer:
 
 ```text
 Page: https://usetogu.com/docs/<path>
@@ -39,7 +39,7 @@ Never include an account's key, a private link to an account, personal data or a
 
 Reports are issues in the docs' public repository. Use the first way that works:
 
-1. **You have the `gh` command and the person said yes:** `gh issue create --repo usetogu/togu-docs --title "Docs: <page>" --body "<the report>"`.
-2. **Otherwise:** give the person the report and this link, where they paste it: https://github.com/usetogu/togu-docs/issues/new
+1. If you have the `gh` command and the person said yes, run `gh issue create --repo usetogu/togu-docs --title "Docs: <page>" --body "<the report>"`.
+2. Otherwise give the person the report and this link, where they paste it: https://github.com/usetogu/togu-docs/issues/new
 
 The issue is public. Tell the person so before they send it.

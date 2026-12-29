@@ -1,0 +1,44 @@
+---
+title: Read a run
+description: What to look at first, how much to believe, and how to get to the proof.
+---
+
+A run is one task at your store, tried by every assistant several times. Its page starts with the answer and ends with the proof, so you can stop reading as soon as you know enough. If runs are new to you, read [one example, start to finish](/docs/how-togu-works/example) first.
+
+## 1. How many trials passed
+
+A run opens with how many trials passed, and the range that the real pass rate is likely in. A wide range means there were few trials, so read the rate as a hint. [How sure we are](/docs/how-togu-works/metrics) explains the numbers.
+
+## 2. Who passed, and which way
+
+**Trials** lists every trial with one sentence on what happened, the failed ones first. **Statistics** gives the pass rate of each assistant and way, why trials didn't pass and how far they got. Look for a pattern:
+
+| You see | It usually means |
+| --- | --- |
+| Every assistant fails the same way | Something on your store stops them. Fix this first |
+| The browser fails, your store tools work | Your pages are the problem, not your products |
+| Your store tools fail, the browser works | Look at the tools |
+| One assistant fails, the others pass | It may be that model. Read its trials before you change anything |
+| The same assistant passes and fails | It passes by chance. Something is easy to misread |
+
+## 3. What to fix
+
+Each issue says what goes wrong, in how many trials, and how to fix it. A guest sees how many issues the run found, and reads them after signing in. [Fix an issue and verify it](/docs/guides/fix-and-verify) is the next step.
+
+## 4. The proof
+
+Open any trial to see its result, the cart at the end, and each criterion with its grade. **Steps** lists every step the agent took. A step opens to its screenshot, and to what the agent sent and what came back.
+
+Read at least one failed trial before you change your store. The step where it went wrong tells you more than the count.
+
+[Checks](/docs/how-togu-works/checks) may explain a failure, but a failed check is not a failure.
+
+## How far to trust it
+
+A run has limits. It isn't the shopper's own app, and a grader can be wrong. [What Togu can't tell you](/docs/how-togu-works/limits) lists the limits, with what to do about each.
+
+## What you decide
+
+- **Is this the right task?** If your shoppers ask for something else, [write your own](/docs/guides/your-own-evals).
+- **Should agents get in at all?** If your store blocks them on purpose, that is your decision. If you want them to buy, they have to get in.
+- **What do you leave?** You may require an account for a good reason. Then [close the issue](/docs/guides/fix-and-verify#close-what-you-wont-fix).

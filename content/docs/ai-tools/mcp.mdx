@@ -1,88 +1,96 @@
 ---
 title: Connect over MCP
-description: Add Togu to ChatGPT, Claude, Cursor or another app that speaks MCP.
+description: Add Togu to Claude, ChatGPT, Claude Code, Codex or another app that speaks MCP.
 ---
 
-Togu's MCP server is at:
+Togu has a server for MCP, the Model Context Protocol. Its address is:
 
 ```text
 https://usetogu.com/mcp
 ```
 
-It is a remote server that uses Streamable HTTP. When you connect, a browser page opens where you sign in to Togu and allow the app. The tools then work in your own account.
+It is a remote server that uses Streamable HTTP. When you connect, a page opens where you sign in to Togu and say yes. The tools then work in your own account.
 
 ## Add it to your app
 
-<Tabs items={['ChatGPT', 'Claude', 'Claude Code', 'Cursor', 'Other apps']}>
+The Agents page of your account shows the same steps.
+
+<Tabs items={['Claude', 'ChatGPT', 'Claude Code', 'Codex', 'Another app']}>
+<Tab value="Claude">
+
+1. In Claude, open **Customize**, then **Connectors**.
+2. Press **Add**, then **Add custom connector**, and paste `https://usetogu.com/mcp`.
+3. Press **Connect**.
+
+On a Team or Enterprise plan, an owner adds it first.
+
+</Tab>
 <Tab value="ChatGPT">
 
 1. In ChatGPT on the web, open **Plugins**.
-2. Select the plus button and choose **Add custom MCP server**.
-3. Give it a name, such as Togu, and enter `https://usetogu.com/mcp` as the server's address.
-4. Choose **OAuth** for the sign-in, create the plugin and install it.
+2. Press the plus, then **Add custom MCP server**. Call it Togu, and paste `https://usetogu.com/mcp`.
+3. Press **Create as a plugin**, and install it.
 
-ChatGPT's menus change, and not every plan can add a server. [OpenAI's guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) has the current steps.
-
-</Tab>
-<Tab value="Claude">
-
-1. Open **Customize**, then **Connectors**.
-2. Select **Add**, then **Add custom connector**.
-3. Enter `https://usetogu.com/mcp` and continue. Keep the sign-in Claude detects.
-4. Select **Add**, then connect it.
-
-On a Team or Enterprise plan an owner adds the connector for everyone first. [Claude's guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) has the current steps.
+On a Business plan, an admin does this.
 
 </Tab>
 <Tab value="Claude Code">
+
+Run these two in your terminal:
 
 ```sh
 claude mcp add --transport http togu https://usetogu.com/mcp
 ```
 
-Then type `/mcp` in Claude Code to sign in.
-
-</Tab>
-<Tab value="Cursor">
-
-Add this to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for all projects:
-
-```json
-{
-  "mcpServers": {
-    "togu": { "url": "https://usetogu.com/mcp" }
-  }
-}
+```sh
+claude mcp login togu
 ```
 
-</Tab>
-<Tab value="Other apps">
+The second opens the page where you sign in.
 
-Look for remote MCP servers, custom connectors or custom apps in the app's settings, and add `https://usetogu.com/mcp`. Choose OAuth if it asks how to sign in.
+</Tab>
+<Tab value="Codex">
+
+Run these two in your terminal:
+
+```sh
+codex mcp add togu --url https://usetogu.com/mcp
+```
+
+```sh
+codex mcp login togu
+```
+
+The second opens the page where you sign in.
+
+</Tab>
+<Tab value="Another app">
+
+Any app that speaks MCP works. Give it `https://usetogu.com/mcp`.
 
 </Tab>
 </Tabs>
 
-If your app cannot open a sign-in, send an account's key as a header instead: `Authorization: Bearer togu_...`. [usetogu.com/agents.md](https://usetogu.com/agents.md) says how an agent gets one.
+If your app cannot open a sign-in, send an account's key as a header instead: `Authorization: Bearer togu_...`. [usetogu.com/agents.md](https://usetogu.com/agents.md) says how an agent gets a key.
 
 ## Try it
 
 ```text
-Run yourstore.com on Togu and tell me what the report says.
+Run yourstore.com on Togu and tell me what the run says.
 ```
 
 ```text
-Which issues are open on yourstore.com? Show me the trials behind the biggest one.
+Which issues are open on yourstore.com? Show me the trials behind the worst one.
 ```
 
 ```text
-Write an eval for yourstore.com on Togu: a shopper wants two 12-packs of the lemon one. Show me the criteria before you run it.
+Write an eval for yourstore.com on Togu. A shopper wants two 12-packs of the lemon one. Show me the criteria before you run it.
 ```
 
 ## Tools
 
-Your app lists the tools and what each one does once it is connected. They cover the whole of Togu: stores, tasks, runs, trials and issues. No tool pays or changes a plan.
+Once your app is connected, it lists the tools and what each one does. They cover stores, tasks, runs, trials, issues, schedules and checks. No tool pays or changes the plan.
 
 ## Disconnect
 
-Remove the app on the People page of your account. It stops working at once.
+Remove the app on the Agents page of your account. [Accounts and sharing](/docs/guides/accounts#work-with-colleagues) says who can remove it.

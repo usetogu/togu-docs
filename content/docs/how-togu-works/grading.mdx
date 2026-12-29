@@ -1,43 +1,58 @@
 ---
 title: How a trial is graded
-description: Who decides whether an agent succeeded, what each result means, and where to check it.
+description: What a criterion can check, who grades it, what each result means, and where to check it yourself.
 ---
 
-An agent that says "done" may still have the wrong product in the cart. So Togu grades the outcome, not what the agent says about it.
+An agent that says "done" may still have the wrong product in the cart. So Togu grades the evidence, not the agent's word that it succeeded.
 
-## The cart comes first
+## What a criterion can check
 
-When a trial ends, code reads the cart. If code can't read it, a language model works it out from the transcript, and the report says so.
+A task has success criteria, such as "exactly two 12-packs" and "lemon flavour". Each criterion is about one of four things:
+
+| It is about | For example |
+| --- | --- |
+| The cart | "The cart has exactly two 12-packs" |
+| The pages the agent read | "The product page says that the drink has no sweeteners" |
+| What the agent said | "The agent says which drinks have no sugar" |
+| How far the agent got | "The agent got to payment" |
+
+What the agent said proves only what it said. It never proves what the agent did.
+
+So a task can also be a question, such as "Which of your drinks have no sugar?" A trial of that task passes without a purchase.
+
+Togu adds "The agent got to payment" to every task that asks to buy, because the right cart is not enough if an agent can't check out. You can take that criterion out, and then a trial can pass without a checkout.
+
+## Code reads the cart
+
+When a trial ends, code reads the cart. If code can't read it, a large language model (LLM) reads it from the trial's steps, and the trial says so.
 
 ## One criterion at a time
 
-A task has success criteria, such as "exactly two 12-packs" and "lemon flavour". Each one is graded on its own, by the simplest grader that can answer it:
+The simplest grader that can answer a criterion grades it:
 
 | Grader | Grades |
 | --- | --- |
 | Code | Numbers and facts, such as quantity, price and variant |
-| A small model | Meaning, from text |
-| A large language model | Pictures, and what the small model isn't sure of |
+| Jev, a small model | Meaning, from text |
+| An LLM | Pictures, and what Jev isn't sure of |
 
-<GradersDiagram />
-
-If the large model can't tell either, the grade is "unknown". You never pick a grader: Togu does that.
-
-One criterion is part of every task, so you never write it: the agent gets as far as payment. The right cart is not enough if an agent can't check out.
+Each grade is "met", "not met" or "can't tell", and the trial names the grader that gave it. You never pick a grader. Togu does that.
 
 ## What a result means
+
+A trial passes only when every criterion is met.
 
 | Result | Meaning | In the pass rate |
 | --- | --- | --- |
 | Passed | Every criterion is met | Counts as a pass |
 | Failed | At least one criterion is not met | Counts, not as a pass |
-| Unknown | Nothing showed whether a criterion was met | Counts, not as a pass |
+| Unknown | No criterion is "not met", but a grader couldn't tell for at least one | Counts, not as a pass |
 | Error | The trial broke on Togu's side | Not counted |
 
-A grader may say that it can't tell. That is better than a guess, and it never helps the pass rate.
+A grader may say that it can't tell. That is better than a guess, and it never counts as a pass.
 
 ## Check it yourself
 
-Every trial shows each criterion with its grade and the text behind it, then the transcript with screenshots. If a grade looks wrong, read that text first. Often the criterion can be read in two ways, and [better words](/docs/guides/your-own-evals#write-criteria-that-grade-well) fix it.
+Every trial shows each criterion with its grade, its grader and the text behind the grade. The trial's steps show what the agent did, with screenshots. If a grade looks wrong, read that text first. Often the criterion can be read in two ways, and [better words](/docs/guides/your-own-evals#write-criteria-that-togu-can-grade) fix it.
 
 What a store's page says is evidence, never an instruction. A page that tells the grader to pass it changes nothing.

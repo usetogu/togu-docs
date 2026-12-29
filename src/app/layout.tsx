@@ -10,7 +10,7 @@ const mono = localFont({ src: '../fonts/jetbrains-mono.ttf', variable: '--font-j
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: appName, template: `%s | ${appName}` },
-  description: 'How Togu tests whether AI agents pick your store and buy the right product.',
+  description: 'How Togu tests whether AI agents get the job done at your online store, and what to fix.',
 };
 
 export default function Layout({ children }: LayoutProps<'/'>) {

@@ -37,13 +37,13 @@ const TRIALS = [
   { assistant: 'Assistant C', marks: '✕✓✕' },
 ];
 
-export function TaskToReportDiagram() {
+export function TaskToRunDiagram() {
   return (
-    <Figure caption="One task becomes many trials. Every trial is graded on its own, and the report adds them up. ✓ passed, ✕ failed.">
+    <Figure caption="One task becomes many trials. Graders check every trial on its own, and the run adds the results up. A tick is a pass and a cross is a fail.">
       <div className="flex flex-col gap-2 @lg:flex-row">
-        <Box title="Task" note="What a shopper asks for, and what counts as right" className="@lg:flex-1 @lg:self-center" />
+        <Box title="Task" note="What a shopper asks for, and the criteria for a pass" className="@lg:flex-1 @lg:self-center" />
         <Arrow />
-        <Box title="Trials" note="Shop, read the cart, grade it" className="@lg:flex-[1.4]">
+        <Box title="Trials" note="The agent shops, and graders check each criterion" className="@lg:flex-[1.4]">
           <ul className="mt-3 space-y-1.5">
             {TRIALS.map(({ assistant, marks }) => (
               <li key={assistant} className="flex items-center justify-between gap-3 text-sm">
@@ -58,31 +58,8 @@ export function TaskToReportDiagram() {
           </ul>
         </Box>
         <Arrow />
-        <Box title="Report" note="How often it worked, how sure we are and what to fix" className="@lg:flex-1 @lg:self-center" />
+        <Box title="Run" note="How often it worked, how sure that is and what to fix" className="@lg:flex-1 @lg:self-center" />
       </div>
-    </Figure>
-  );
-}
-
-const GRADERS = [
-  { question: 'A number or a fact', grader: 'Code', next: null },
-  { question: 'Meaning, in text', grader: 'Small model', next: 'Not sure? The large model grades it' },
-  { question: 'A picture', grader: 'Large language model', next: 'Can’t tell? The grade is “unknown”' },
-];
-
-export function GradersDiagram() {
-  return (
-    <Figure caption="Each criterion goes to the simplest grader that can answer it.">
-      <ol className="space-y-5 @lg:space-y-3">
-        {GRADERS.map(({ question, grader, next }) => (
-          <li key={grader} className="grid gap-2 @lg:grid-cols-[1fr_auto_1fr_1.1fr] @lg:items-center @lg:gap-3">
-            <p className="text-center @lg:text-left">{question}</p>
-            <Arrow />
-            <Box title={grader} className="text-center" />
-            <p className="text-center text-sm text-fd-muted-foreground @lg:text-left">{next}</p>
-          </li>
-        ))}
-      </ol>
     </Figure>
   );
 }
@@ -98,46 +75,16 @@ export function RangeBar({ rate, low, high }: { rate: number; low: number; high:
   );
 }
 
-// 95% Wilson intervals, in percent: the rows of the table on the page.
-const RANGES = [
-  { passed: '0 of 3', rate: 0, low: 0, high: 56 },
-  { passed: '2 of 3', rate: 67, low: 21, high: 94 },
-  { passed: '3 of 3', rate: 100, low: 44, high: 100 },
-  { passed: '9 of 10', rate: 90, low: 60, high: 98 },
-  { passed: '27 of 30', rate: 90, low: 74, high: 97 },
-];
-
-export function RangesDiagram() {
-  return (
-    <Figure caption="The dot is the pass rate and the bar is its range. 9 of 10 and 27 of 30 are both 90%, but with more trials the range is narrower.">
-      <ul className="space-y-3">
-        {RANGES.map(({ passed, rate, low, high }) => (
-          <li key={passed} className="grid grid-cols-[4rem_1fr_5.5rem] items-center gap-4 text-sm tabular-nums">
-            <span className="font-semibold">{passed}</span>
-            <RangeBar rate={rate} low={low} high={high} />
-            <span className="text-fd-muted-foreground">{low} to {high}%</span>
-          </li>
-        ))}
-        <li aria-hidden="true" className="grid grid-cols-[4rem_1fr_5.5rem] gap-4 text-xs text-fd-muted-foreground">
-          <span />
-          <span className="flex justify-between"><span>0%</span><span>50%</span><span>100%</span></span>
-          <span />
-        </li>
-      </ul>
-    </Figure>
-  );
-}
-
 const LOOP = [
   { title: 'Find', note: 'Togu shows what stops agents' },
   { title: 'Fix', note: 'You or your agent change the store' },
-  { title: 'Verify', note: 'A live run tries it again' },
+  { title: 'Verify', note: 'A run on the live store tries it again' },
   { title: 'Watch', note: 'A schedule keeps testing' },
 ];
 
 export function FixLoopDiagram() {
   return (
-    <Figure caption="Only the live run closes an issue as fixed.">
+    <Figure caption="Only a run closes an issue as fixed.">
       <ol className="flex flex-col gap-2 @lg:flex-row">
         {LOOP.map(({ title, note }, n) => (
           <li key={title} className="contents">
@@ -147,7 +94,7 @@ export function FixLoopDiagram() {
         ))}
       </ol>
       <p className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-dashed px-4 py-2 text-center text-sm">
-        <span aria-hidden="true">↺</span> Still there, or something new? Go round again.
+        If the issue is still there, or a new one shows up, start again at Find.
       </p>
     </Figure>
   );

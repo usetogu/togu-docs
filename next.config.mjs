@@ -10,7 +10,19 @@ const config = {
   // they serve is under it: the scripts and styles too.
   assetPrefix: '/docs',
   async redirects() {
-    return [{ source: '/', destination: '/docs', permanent: false }];
+    return [
+      { source: '/', destination: '/docs', permanent: false },
+      // Pages that were renamed, or that became part of another page, as a page and as markdown.
+      ...[
+        ['/docs/guides/read-a-report', '/docs/guides/read-a-run'],
+        ['/docs/how-togu-works/site-checks', '/docs/how-togu-works/checks'],
+        ['/docs/guides/eval-ideas', '/docs/guides/your-own-evals'],
+        ['/docs/ai-tools/skill', '/docs/ai-tools'],
+      ].flatMap(([from, to]) => [
+        { source: from, destination: to, permanent: true },
+        { source: `${from}.md`, destination: `${to}.md`, permanent: true },
+      ]),
+    ];
   },
   async rewrites() {
     return [

@@ -1,25 +1,42 @@
 ---
 title: Connect your agent
-description: Let your own AI agent start runs, read reports, write evals and verify fixes.
+description: Let your own AI agent start runs, read them, write evals and verify fixes.
 ---
 
-Your agent can use Togu for you: start runs, read reports down to a single trial, write evals and verify fixes. It sees the same words and numbers as you do on the pages.
+Your agent can use Togu for you. It can start runs, read them down to a single step, write evals, fix an issue and verify the fix. It gets the same words and numbers as you do on the pages.
 
-## Pick a way in
+## Pick how to connect
 
 | Your agent | Use | You sign in |
 | --- | --- | --- |
-| Can send web requests, like a coding agent | [The prompt](/docs#or-let-your-agent-do-it) | At the end, to keep the report |
+| Can send web requests, like a coding agent | [The prompt](/docs#or-let-your-agent-do-it) | At the end, to keep the run |
 | Is a chat app or editor that takes MCP servers | [MCP](/docs/ai-tools/mcp) | When you connect |
-| Should know Togu in every session | [The skill](/docs/ai-tools/skill) | As above: it uses the API or MCP |
-| Can only chat | Ask it to read [these docs](/docs/llms.txt), and start the run yourself at [usetogu.com](https://usetogu.com) | When you save the report |
+| Should know Togu in every session | [The skill](#install-the-skill) | As in the rows above, because the skill uses the API or MCP |
+| Can only chat | Ask it to read [these docs](/docs/llms.txt), and start the run yourself at [usetogu.com](https://usetogu.com) | When you save the run |
+
+## Install the skill
+
+A skill is a short file of instructions that an agent loads when a task calls for it. With Togu's skill, you can ask "can AI agents buy from my store?" and the agent knows where to start.
+
+Run this in your project's folder:
+
+```sh
+npx skills add usetogu/togu-docs
+```
+
+The command puts the skill in the folder where your coding agent looks for skills. Add `-g` to install it for all your projects. Read [the skill](/docs/skill.md) before you install it, as you would with anything an agent will follow.
+
+The skill says when Togu fits, how to connect and what the agent asks you first. For the steps it sends the agent to `https://usetogu.com/agents.md`, so you don't need to update the skill when the API changes.
+
+## Ask about a page
+
+The pages of your account have **Ask my agent**. It gives you a question about that page, with the page's address, to copy into your agent. If no agent is connected yet, it shows how to connect one.
 
 ## What stays with you
 
-- **Starting more runs.** Each one counts towards your plan, so your agent should ask first.
+- **Starting more runs.** Each one uses a run of your plan, so your agent should ask first.
 - **Changing your store.** Have your agent show you a fix before it goes live.
-- **Sharing a report.** Reports are private. Your agent should share one only when you ask for it.
-- **Paying.** An agent can't pick a plan or pay.
+- **Sharing a run.** Runs are private. Your agent should share one only when you ask for it.
 
 ## Where the details are
 
@@ -28,6 +45,7 @@ Togu describes itself, so these docs don't repeat it:
 | What | Where |
 | --- | --- |
 | The API, its limits and the steps for an agent | [usetogu.com/agents.md](https://usetogu.com/agents.md) |
+| How an agent fixes an issue at your store | [usetogu.com/fix.md](https://usetogu.com/fix.md) |
 | The MCP tools | Your app lists them once it is [connected](/docs/ai-tools/mcp) |
 | What an error means | The error's own message, with what to do next |
 
@@ -38,6 +56,6 @@ Togu describes itself, so these docs don't repeat it:
 | `/docs/llms.txt` | A list of every page |
 | `/docs/llms-full.txt` | Every page in one file |
 | `/docs/<page>.md` | One page as markdown. `Accept: text/markdown` on the page's own address works too |
-| `/docs/skill.md` | The [skill](/docs/ai-tools/skill) |
+| `/docs/skill.md` | The [skill](#install-the-skill) |
 
-If a page is wrong or missing what you needed, see [Report a docs problem](/docs/ai-tools/docs-feedback).
+If a page is wrong or lacks what you needed, see [Report a docs problem](/docs/ai-tools/docs-feedback).

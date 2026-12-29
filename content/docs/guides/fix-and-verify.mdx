@@ -1,9 +1,9 @@
 ---
 title: Fix an issue and verify it
-description: Go from what went wrong to a fix that a live run confirms.
+description: Pick an issue, fix it at your store, and let a run on the live store confirm the fix.
 ---
 
-Togu finds what stops agents and proposes a fix. It never changes your store: you, your developer or your own agent do that. Then a new run shows whether it worked.
+Togu finds what stops agents and says how to fix it. It never changes your store. You, your developer or your own agent do that. Then a new run shows whether the fix worked.
 
 Reading the fixes needs an account. Verifying them needs a plan.
 
@@ -11,29 +11,33 @@ Reading the fixes needs an account. Verifying them needs a plan.
 
 ## 1. Pick an issue
 
-An issue says what goes wrong, in how many trials, and what to change. Start with the one that:
+An issue says what goes wrong, in how many trials, how to fix it and how to tell that the fix worked. Togu lists the worst issue first. Start with the one that:
 
-- **happens in the most trials,** and with several assistants
-- **happens early.** An agent that can't open the product page never shows you what is wrong with the checkout
+- happens in the most trials, and with several assistants
+- happens early. An agent that can't open the product page never shows you what is wrong with the checkout
 
 ## 2. Make the fix
 
-Make the change yourself, or let your own agent make it. If an agent does it, ask to see the change before it goes live.
+There are three ways to make it:
 
-Fix one issue at a time if you want to know what helped. Fix several at once if you only want agents to get through.
+- **Make the change yourself.**
+- **Ask your own agent.** **Ask my agent** on the issue gives you a prompt to copy. Your agent then follows Togu's fix skill at [usetogu.com/fix.md](https://usetogu.com/fix.md). It finds the cause in your store, shows you the change and waits for your yes.
+- **Send it to a developer or an agency.** **Copy** on the issue gives you the whole issue as text, for someone who has no Togu account.
+
+Fix one issue at a time if you want to know what helped. Fix several at once if you only want agents to pass. One run checks every open issue of its task.
 
 ## 3. Verify it live
 
-When the fix is live, verify it. Togu runs the task again on your store.
+When the fix is live, select **I did this fix** on the issue. Togu runs the issue's task again on your live store, and that uses one run of your plan.
 
-**Only a live run closes an issue as fixed.** Nobody can mark it as fixed by hand, and neither can an agent.
+**Only a run closes an issue as fixed.** If no trial fails because of the issue, Togu closes it. Nobody can mark it as fixed by hand, and neither can an agent. If a later run finds a fixed issue again, the issue opens again.
 
-One clean run is good news, not proof. A problem that shows up half the time stays hidden in one trial out of two, and in three trials in a row about one time in eight. [How sure we are](/docs/how-togu-works/metrics#has-it-changed) says how to read the change, and the [example](/docs/how-togu-works/example#6-verify-it) shows one that is clear beside one that isn't.
+One clean run is good news, not proof. A problem that shows up half the time is missing from one trial out of two, and from three trials in a row about one time in eight. [How sure we are](/docs/how-togu-works/metrics#has-it-changed) says how to read the change, and the [example](/docs/how-togu-works/example#6-verify-it) shows a change that is clear.
 
 ## 4. Keep watching
 
-Stores change, and so do models. Put your most important tasks on a schedule, and Togu runs them by itself. The store's pass rate over time shows when something breaks.
+Stores change, and so do models. Put your most important tasks on a schedule, and Togu runs them by itself. Your store's **Overview** shows a task's pass rate run by run, so you see when the pass rate drops.
 
 ## Close what you won't fix
 
-Some issues you leave on purpose. Close them, and they no longer count as open. They don't count as fixed either.
+Some issues you leave on purpose. Close them, and they show as closed, not as fixed. You can't open a closed issue again.

@@ -1,49 +1,25 @@
 ---
 title: What Togu can't tell you
-description: The limits of a report, and what to do about each one.
+description: The limits of a run, and what to do about each one.
 ---
 
-Togu shows what agents do at your store. It doesn't show everything, and it can be wrong. These are the limits we know of.
+Togu shows what agents do at your store. It doesn't show everything, and it can be wrong. These are the known limits. A link goes to the page that explains the limit.
 
 | Limit | What to do |
 | --- | --- |
 | [It isn't the shopper's own app](#it-isnt-the-shoppers-own-app) | Try your most important task in the app yourself, too |
-| [A few trials show only big changes](#a-few-trials-show-only-big-changes) | Read the range, and run more before you decide |
-| [A change is not a cause](#a-change-is-not-a-cause) | Change one thing at a time |
-| [A grader can be wrong](#a-grader-can-be-wrong) | Read the text behind the grade |
+| [A few trials show only big changes](/docs/how-togu-works/metrics#has-it-changed) | Read the range, and run more before you decide |
+| [A change is not a cause](/docs/how-togu-works/metrics#has-it-changed) | Change one thing at a time |
+| [A grader can be wrong](/docs/how-togu-works/grading#check-it-yourself) | Read the text behind the grade |
 | [A blocked agent says nothing about the rest](#a-blocked-agent-says-nothing-about-the-rest) | Let agents in first, then run again |
-| [Nothing after payment is tested](#nothing-after-payment-is-tested) | Place a test order yourself |
-| [Every visitor is new](#every-visitor-is-new) | Test what returning customers see yourself |
-| [It doesn't know whether you are recommended](#it-doesnt-know-whether-you-are-recommended) | Use a service that measures it |
+| [Togu tests nothing after payment](/docs/how-togu-works/the-agent#it-never-places-an-order) | Place a test order yourself |
+| [Every visitor is new](/docs/how-togu-works/the-agent#what-you-will-notice). No trial sees personal prices, saved carts or member offers | Test what returning customers see yourself |
+| Togu doesn't measure whether assistants recommend you. Every trial starts at your store's address | Use a service that measures it |
 
 ## It isn't the shopper's own app
 
-Togu simulates an assistant with its maker's own model. The real app has its own browser, may know the shopper, and can start from a question in the chat instead of your store. So read a result as "this model struggles with your page", not as "this app fails at your store". Exact pass rates and blocked visits are the least likely to be the same in the app.
-
-## A few trials show only big changes
-
-If agents went from never passing to always passing, a few trials can show it. If they went from passing often to passing a little more often, they can't. When the report says that a change isn't clear, that is the answer for now. It doesn't mean that nothing changed. [Try it with your own numbers](/docs/how-togu-works/metrics#try-it-yourself).
-
-## A change is not a cause
-
-A better result after a fix doesn't prove that the fix did it. Models change, and so do your products and prices. If you want to know what helped, change one thing and run the same task again.
-
-## A grader can be wrong
-
-Code reads numbers well, but it may not understand an unusual cart. A model can misread a page. That is why every grade shows the text behind it. If you find yourself explaining what a criterion really means, that explanation belongs in the criterion: [write criteria that grade well](/docs/guides/your-own-evals#write-criteria-that-grade-well).
+Togu simulates an assistant with its maker's own model in its maker's own agent, in Togu's browser. The real app has its own browser, may be signed in to your store, and can start from a question in the chat instead of your store's address. So read a result as "a simulation of this assistant struggles with your page", not as "this app fails at your store". Exact pass rates and blocked visits are the least likely to be the same in the app.
 
 ## A blocked agent says nothing about the rest
 
-When your store turns the agent away, the trial ends there. You learn that agents can't get in, and nothing about your product pages or your checkout. The same goes for any early step that stops every trial.
-
-## Nothing after payment is tested
-
-The agent never places an order. So Togu can't tell you whether the payment goes through, the confirmation arrives or the right parcel is sent.
-
-## Every visitor is new
-
-Each trial starts clean, with no account and no history at your store. Personal prices, saved carts and member offers don't show up. A store that isn't on the public web can't be tested at all.
-
-## It doesn't know whether you are recommended
-
-Togu starts when an agent has come to buy. Whether an assistant sends shoppers to you in the first place is another question, and other services measure it.
+When your store blocks the agent, the trial ends there. You learn that agents can't get in, and nothing about your product pages or your checkout. The same goes for any early step that stops every trial.
