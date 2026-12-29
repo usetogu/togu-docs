@@ -9,10 +9,10 @@ AI agents don't do the same thing every time. One try tells you little, and an a
 
 <TaskToRunDiagram />
 
-1. **You start with a task.** A task is what a shopper asks for, with the criteria that must be met for a pass.
+1. **You start with a task.** A task is what a shopper asks for, with the criteria that must be met for a pass. Togu writes the first tasks for your store, and they all ask to buy something. Change them, or add your own.
 2. **Every assistant tries it several times.** It tries in the browser, and with your store's own tools if your store has any. Each try is a trial, and starts as a new visitor.
-3. **Togu records each trial.** It keeps every step, and what was in the cart at the end.
-4. **Graders check each criterion on its own.** See [How a trial is graded](/docs/how-togu-works/grading).
+3. **Togu records each trial.** It keeps every step and what the agent said. If the agent filled a cart, it also keeps what was in it.
+4. **Graders check each criterion on its own.** The criteria decide what counts, such as the right product in the cart or the right answer to a question. See [How a trial is graded](/docs/how-togu-works/grading).
 5. **Togu adds up the results.** It gives the pass rate with a range that says how sure the rate is. See [How sure we are](/docs/how-togu-works/metrics).
 6. **Each issue says what to fix.** You or your agent make the fix, and a new run shows whether it worked.
 
@@ -22,7 +22,7 @@ AI agents don't do the same thing every time. One try tells you little, and an a
 
 The pages, the API and MCP all use the same words.
 
-| Word | Meaning | At a shop |
+| Word | Meaning | For example |
 | --- | --- | --- |
 | Task | One test, made of a request and its success criteria | "Buy me two 12-packs of the lemon one", and what the cart must hold |
 | Trial | One assistant trying a task once, one way | One assistant tries it in the browser |
@@ -33,6 +33,6 @@ The pages, the API and MCP all use the same words.
 Two more words tell you who is who.
 
 - An **assistant** is the AI app a shopper asks. Togu simulates it with its maker's own model in its maker's own agent, and does not run the app itself. A run names what it ran for each assistant.
-- An **agent** is the thing that buys. Togu's agent is the one that visits your store. Your agent is one of your own that uses Togu for you.
+- An **agent** is the thing that shops. Togu's agent is the one that visits your store. Your agent is one of your own that uses Togu for you.
 
 [What Togu can't tell you](/docs/how-togu-works/limits) lists the limits of a run, and what to do about each.

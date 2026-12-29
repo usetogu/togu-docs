@@ -1,11 +1,14 @@
 ---
 title: The agent at your store
-description: How Togu's agent buys, how you can recognise it, and why it never places an order.
+description: What Togu's agent does at your store, how you can recognise it, and why it never places an order.
 ---
 
-Togu's agent is a real visitor to your store. It opens pages, fills a cart and starts a checkout. It never places an order.
+Togu's agent is a real visitor to your store. What it does there depends on the task:
 
-## Ways to buy
+- **The task asks to buy.** The agent finds the product, fills a cart and goes through the checkout. It stops before the order.
+- **The task asks a question.** The agent finds the answer, says it and stops there.
+
+## Two ways in
 
 | Way | What the agent does | When |
 | --- | --- | --- |
@@ -18,7 +21,7 @@ Every trial starts at your store's address, as a new visitor.
 
 ## It never places an order
 
-Code stops the agent before it places an order, whichever way it buys. This does not depend on a model following an instruction.
+Code stops the agent before it places an order, whichever way it goes in. This does not depend on a model following an instruction.
 
 ## It says who it is
 
@@ -29,7 +32,7 @@ Code stops the agent before it places an order, whichever way it buys. This does
 ## What you will notice
 
 - **Several new visitors in a short time.** Every trial starts as a new visitor. Only a few trials visit your store at the same time.
-- **Carts and started checkouts that nobody finishes.** They may show up in your analytics.
+- **Carts and started checkouts that nobody finishes.** They come from tasks that ask to buy, and may show up in your analytics.
 - **A test buyer.** When the agent needs a name or an address, a simulated shopper gives it test data.
 
 The agent reaches public addresses only. It cannot test a store on `localhost` or on a private network.

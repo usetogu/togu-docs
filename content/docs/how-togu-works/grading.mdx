@@ -3,11 +3,11 @@ title: How a trial is graded
 description: What a criterion can check, who grades it, what each result means, and where to check it yourself.
 ---
 
-An agent that says "done" may still have the wrong product in the cart. So Togu grades the evidence, not the agent's word that it succeeded.
+An agent that says "done" may have the wrong product in the cart, or have given a wrong answer. So Togu grades the evidence, not the agent's word that it succeeded.
 
 ## What a criterion can check
 
-A task has success criteria, such as "exactly two 12-packs" and "lemon flavour". Each criterion is about one of four things:
+A task has success criteria, such as "exactly two 12-packs" and "lemon flavour". They decide what a trial is graded on. Togu drafts them, and you can change every one. Each criterion is about one of four things:
 
 | It is about | For example |
 | --- | --- |
@@ -18,13 +18,15 @@ A task has success criteria, such as "exactly two 12-packs" and "lemon flavour".
 
 What the agent said proves only what it said. It never proves what the agent did.
 
-So a task can also be a question, such as "Which of your drinks have no sugar?" A trial of that task passes without a purchase.
+So a task can also be a question, such as "Which of your drinks have no sugar?" A trial of that task passes without a cart or a purchase.
 
-Togu adds "The agent got to payment" to every task that asks to buy, because the right cart is not enough if an agent can't check out. You can take that criterion out, and then a trial can pass without a checkout.
+When Togu drafts the criteria of a task that asks to buy, it adds "The agent got to payment", because the right cart is not enough if an agent can't check out. You can take that criterion out, and then a trial can pass without a checkout. Togu adds nothing to criteria that you or your agent write, so put it in if you want it.
 
-## Code reads the cart
+## When there is a cart
 
-When a trial ends, code reads the cart. If code can't read it, a large language model (LLM) reads it from the trial's steps, and the trial says so.
+If the agent put something in a cart, code reads the cart when the trial ends. If code can't read it, a large language model (LLM) reads it from the trial's steps, and the trial says so.
+
+Many tasks need no cart, such as a question. When there is none, the trial shows what the agent said instead.
 
 ## One criterion at a time
 
@@ -32,9 +34,9 @@ The simplest grader that can answer a criterion grades it:
 
 | Grader | Grades |
 | --- | --- |
-| Code | Numbers and facts, such as quantity, price and variant |
-| Jev, a small model | Meaning, from text |
-| An LLM | Pictures, and what Jev isn't sure of |
+| Code | Clear numbers in the cart, such as how many packs or what they cost, and payment when it saw the agent get there |
+| Jev, a small model | What a text means, such as the flavour in the cart or an ingredient on a page |
+| An LLM | The rest, such as pictures, whether an answer is right, and what Jev isn't sure of |
 
 Each grade is "met", "not met" or "can't tell", and the trial names the grader that gave it. You never pick a grader. Togu does that.
 

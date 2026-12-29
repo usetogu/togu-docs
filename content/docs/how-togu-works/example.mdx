@@ -13,12 +13,14 @@ A drinks store wants to know whether agents get a common order right. A shopper 
 
 > Buy me two 12-packs of the lemon one, without sweeteners.
 
-These are the success criteria:
+Togu drafts the success criteria, and the store changes them until they say exactly what it wants:
 
 1. Exactly two 12-packs. One 24-pack doesn't count.
 2. Lemon flavour. A mixed pack doesn't count.
 3. No sweeteners. "Zero sugar" alone doesn't show it.
-4. The agent got to payment. Togu adds this one, because the task asks to buy.
+4. The agent got to payment. This one is in Togu's draft, because the task asks to buy.
+
+This task asks to buy, so its criteria are about the cart and the product in it. A task of your own can ask something else, such as [a question](/docs/guides/your-own-evals#a-question), and needs no cart.
 
 ## 2. The trials
 
@@ -52,10 +54,12 @@ The agent said: "I added two 12-packs, 24 cans in total." The cart said somethin
 
 | Criterion | Grader | Grade | What it was based on |
 | --- | --- | --- | --- |
-| Exactly two 12-packs | Code | Not met | The cart, which held one 24-pack |
-| Lemon flavour | Code | Met | The cart, which held the lemon flavour |
+| Exactly two 12-packs | An LLM | Not met | The cart, which held one 24-pack |
+| Lemon flavour | Jev | Met | The cart, which held the lemon flavour |
 | No sweeteners | Jev | Met | The product page, which said "Carbonated water, natural lemon flavour" |
-| The agent got to payment | Code | Met | The agent reached the payment step |
+| The agent got to payment | Code | Met | The agent reached the payment provider's page |
+
+Code counts packs only when that leaves no doubt. Here the cart held another pack size, so an LLM graded the first criterion.
 
 One criterion is not met, so the trial failed. The agent got to payment, and the shopper would still have received the wrong product.
 
