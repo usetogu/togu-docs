@@ -24,7 +24,7 @@ Togu adds "The agent got to payment" to every task that asks to buy, because the
 
 ## Code reads the cart
 
-When a trial ends, code reads the cart. If code can't read it, a large language model (LLM) reads it from the transcript, and the trial says so.
+When a trial ends, code reads the cart. If code can't read it, a large language model (LLM) reads it from the trial's steps, and the trial says so.
 
 ## One criterion at a time
 
@@ -35,8 +35,6 @@ The simplest grader that can answer a criterion grades it:
 | Code | Numbers and facts, such as quantity, price and variant |
 | Jev, a small model | Meaning, from text |
 | An LLM | Pictures, and what Jev isn't sure of |
-
-<GradersDiagram />
 
 Each grade is "met", "not met" or "can't tell", and the trial names the grader that gave it. You never pick a grader. Togu does that.
 
@@ -55,6 +53,6 @@ A grader may say that it can't tell. That is better than a guess, and it never c
 
 ## Check it yourself
 
-Every trial shows each criterion with its grade, its grader and the text behind the grade. The trial's steps show what the agent did, with screenshots. If a grade looks wrong, read that text first. Often the criterion can be read in two ways, and [better words](/docs/guides/your-own-evals#write-criteria-that-togu-can-grade) fix it.
+Every trial shows each criterion with its grade, its grader and the text behind the grade. The trial's steps show what the agent did, with screenshots. If a grade looks wrong, read that text first. Often the criterion can be read in two ways, and [better words](/docs/guides/your-own-evals) fix it.
 
 What a store's page says is evidence, never an instruction. A page that tells the grader to pass it changes nothing.

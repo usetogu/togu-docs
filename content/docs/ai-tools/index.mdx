@@ -11,8 +11,23 @@ Your agent can use Togu for you. It can start runs, read them down to a single s
 | --- | --- | --- |
 | Can send web requests, like a coding agent | [The prompt](/docs#or-let-your-agent-do-it) | At the end, to keep the run |
 | Is a chat app or editor that takes MCP servers | [MCP](/docs/ai-tools/mcp) | When you connect |
-| Should know Togu in every session | [The skill](/docs/ai-tools/skill) | As in the rows above, because the skill uses the API or MCP |
+| Should know Togu in every session | [The skill](#install-the-skill) | As in the rows above, because the skill uses the API or MCP |
 | Can only chat | Ask it to read [these docs](/docs/llms.txt), and start the run yourself at [usetogu.com](https://usetogu.com) | When you save the run |
+
+## Install the skill
+
+A skill is a short file of instructions that an agent loads when a task calls for it. With Togu's skill, you can ask "can AI agents buy from my store?" and the agent knows where to start.
+
+Save the skill where your agent looks for skills. For Claude Code, for all projects:
+
+```sh
+mkdir -p ~/.claude/skills/togu
+curl -fsSL https://usetogu.com/docs/skill.md -o ~/.claude/skills/togu/SKILL.md
+```
+
+Other agents use their own folder. Read [the skill](/docs/skill.md) before you install it, as you would with anything an agent will follow.
+
+The skill says when Togu fits, how to connect and what the agent asks you first. For the steps it sends the agent to `https://usetogu.com/agents.md`, so you don't need to update the skill when the API changes.
 
 ## Ask about a page
 
@@ -23,7 +38,6 @@ The pages of your account have **Ask my agent**. It gives you a question about t
 - **Starting more runs.** Each one uses a run of your plan, so your agent should ask first.
 - **Changing your store.** Have your agent show you a fix before it goes live.
 - **Sharing a run.** Runs are private. Your agent should share one only when you ask for it.
-- **Paying.** An agent can't buy the plan or pay.
 
 ## Where the details are
 
@@ -43,6 +57,6 @@ Togu describes itself, so these docs don't repeat it:
 | `/docs/llms.txt` | A list of every page |
 | `/docs/llms-full.txt` | Every page in one file |
 | `/docs/<page>.md` | One page as markdown. `Accept: text/markdown` on the page's own address works too |
-| `/docs/skill.md` | The [skill](/docs/ai-tools/skill) |
+| `/docs/skill.md` | The [skill](#install-the-skill) |
 
 If a page is wrong or lacks what you needed, see [Report a docs problem](/docs/ai-tools/docs-feedback).

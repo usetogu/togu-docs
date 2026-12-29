@@ -1,6 +1,6 @@
 ---
 title: Connect over MCP
-description: Add Togu to ChatGPT, Claude, Codex, Cursor or another app that speaks MCP.
+description: Add Togu to Claude, ChatGPT, Claude Code, Codex or another app that speaks MCP.
 ---
 
 Togu has a server for MCP, the Model Context Protocol. Its address is:
@@ -9,41 +9,49 @@ Togu has a server for MCP, the Model Context Protocol. Its address is:
 https://usetogu.com/mcp
 ```
 
-It is a remote server that uses Streamable HTTP. When you connect, a browser page opens where you sign in to Togu and allow the app. The tools then work in your own account.
+It is a remote server that uses Streamable HTTP. When you connect, a page opens where you sign in to Togu and say yes. The tools then work in your own account.
 
 ## Add it to your app
 
-<Tabs items={['ChatGPT', 'Claude', 'Claude Code', 'Codex', 'Cursor', 'Other apps']}>
+The Agents page of your account shows the same steps.
+
+<Tabs items={['Claude', 'ChatGPT', 'Claude Code', 'Codex', 'Another app']}>
+<Tab value="Claude">
+
+1. In Claude, open **Customize**, then **Connectors**.
+2. Press **Add**, then **Add custom connector**, and paste `https://usetogu.com/mcp`.
+3. Press **Connect**.
+
+On a Team or Enterprise plan, an owner adds it first.
+
+</Tab>
 <Tab value="ChatGPT">
 
 1. In ChatGPT on the web, open **Plugins**.
-2. Select the plus button and choose **Add custom MCP server**.
-3. Give it a name, such as Togu, and enter `https://usetogu.com/mcp` as the server's address.
-4. Choose **OAuth** for the sign-in, create the plugin and install it.
+2. Press the plus, then **Add custom MCP server**. Call it Togu, and paste `https://usetogu.com/mcp`.
+3. Press **Create as a plugin**, and install it.
 
-ChatGPT's menus change, and not every plan can add a server. [OpenAI's guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) has the current steps.
-
-</Tab>
-<Tab value="Claude">
-
-1. Open **Customize**, then **Connectors**.
-2. Select **Add**, then **Add custom connector**.
-3. Enter `https://usetogu.com/mcp` and continue. Keep the sign-in Claude detects.
-4. Select **Add**, then connect it.
-
-On a Team or Enterprise plan an owner adds the connector for everyone first. [Claude's guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) has the current steps.
+On a Business plan, an admin does this.
 
 </Tab>
 <Tab value="Claude Code">
+
+Run these two in your terminal:
 
 ```sh
 claude mcp add --transport http togu https://usetogu.com/mcp
 ```
 
-Then type `/mcp` in Claude Code to sign in.
+```sh
+claude mcp login togu
+```
+
+The second opens the page where you sign in.
 
 </Tab>
 <Tab value="Codex">
+
+Run these two in your terminal:
 
 ```sh
 codex mcp add togu --url https://usetogu.com/mcp
@@ -53,25 +61,12 @@ codex mcp add togu --url https://usetogu.com/mcp
 codex mcp login togu
 ```
 
-The second command opens the page where you sign in.
+The second opens the page where you sign in.
 
 </Tab>
-<Tab value="Cursor">
+<Tab value="Another app">
 
-Add this to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for all projects:
-
-```json
-{
-  "mcpServers": {
-    "togu": { "url": "https://usetogu.com/mcp" }
-  }
-}
-```
-
-</Tab>
-<Tab value="Other apps">
-
-Look for remote MCP servers, custom connectors or custom apps in the app's settings, and add `https://usetogu.com/mcp`. Choose OAuth if it asks how to sign in.
+Any app that speaks MCP works. Give it `https://usetogu.com/mcp`.
 
 </Tab>
 </Tabs>
@@ -98,4 +93,4 @@ Once your app is connected, it lists the tools and what each one does. They cove
 
 ## Disconnect
 
-Remove the app on the Agents page of your account. It stops working at once. Only the person who connected an app can remove it.
+Remove the app on the Agents page of your account. [Accounts and sharing](/docs/guides/accounts#work-with-colleagues) says who can remove it.

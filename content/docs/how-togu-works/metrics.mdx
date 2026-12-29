@@ -1,6 +1,6 @@
 ---
 title: How sure we are
-description: Pass rate, its likely range, pass@k, pass^k and the change between two runs, in plain words.
+description: The pass rate, its likely range, how often one try or every try passes, and the change between two runs.
 ---
 
 Three passes out of three looks perfect. It isn't proof. The real pass rate could still be as low as 44%. So every pass rate in Togu comes with a range.
@@ -17,11 +17,7 @@ The **pass rate** is the share of trials that passed. The **range** beside it is
 | 9 of 10 | 90% | 60 and 98% |
 | 27 of 30 | 90% | 74 and 97% |
 
-<RangesDiagram />
-
 More trials make the range narrower. 9 of 10 and 27 of 30 are both 90%, but the first range is 38 points wide and the second is 23.
-
-Togu uses Wilson intervals. The usual formula fails with few trials. For 3 of 3 it would give a range of 100 to 100%.
 
 ### Try it yourself
 
@@ -31,12 +27,12 @@ Move the sliders to see how the range changes. Keep the share the same and add t
 
 ## Once, or every time
 
-Two numbers say how reliable an agent is over several tries. Here *k* is the number of tries.
+A run's statistics give two more numbers. They say how reliable agents are over three tries.
 
-- **pass@k** is the chance that at least one of the tries passes. It tells you whether agents can do the task at all.
-- **pass^k** is the chance that all of the tries pass. It tells you whether a shopper can rely on agents to do the task.
+- **One of 3 passes** is the chance that at least one of three tries passes. It tells you whether agents can do the task at all.
+- **All 3 pass** is the chance that all three tries pass. It tells you whether a shopper can rely on agents to do the task.
 
-They can be far apart. With a pass rate of 67% and three tries, pass@k is 96% and pass^k is 30%. Agents can do the task, but a shopper can't rely on them.
+They can be far apart. With a pass rate of 67%, one of three tries passes 96% of the time, and all three pass 30% of the time. Agents can do the task, but a shopper can't rely on them.
 
 ## Has it changed?
 
@@ -55,7 +51,3 @@ In the first row, even the low end is above zero, so agents do better than befor
 - **A changed task starts a new comparison.** Runs from before the change asked for something else.
 - **A few trials show only big changes.** To see a small one, collect more runs before you decide.
 - **A change is not a cause.** Models change and so does your store. Change one thing at a time if you want to know what helped.
-
-## How far they got
-
-A run's statistics also count how many trials reached each step, from opening the store to payment. Start looking at the step where the most trials stopped.

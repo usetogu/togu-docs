@@ -64,29 +64,6 @@ export function TaskToRunDiagram() {
   );
 }
 
-const GRADERS = [
-  { question: 'A number or a fact', grader: 'Code', next: null },
-  { question: 'Meaning, in text', grader: 'Jev, a small model', next: "If Jev isn't sure, the LLM grades it" },
-  { question: 'A picture', grader: 'An LLM', next: 'If the LLM can\'t tell, the grade is "can\'t tell"' },
-];
-
-export function GradersDiagram() {
-  return (
-    <Figure caption="Each criterion goes to the simplest grader that can answer it.">
-      <ol className="space-y-5 @lg:space-y-3">
-        {GRADERS.map(({ question, grader, next }) => (
-          <li key={grader} className="grid gap-2 @lg:grid-cols-[1fr_auto_1fr_1.1fr] @lg:items-center @lg:gap-3">
-            <p className="text-center @lg:text-left">{question}</p>
-            <Arrow />
-            <Box title={grader} className="text-center" />
-            <p className="text-center text-sm text-fd-muted-foreground @lg:text-left">{next}</p>
-          </li>
-        ))}
-      </ol>
-    </Figure>
-  );
-}
-
 // A pass rate as a dot on its range, from 0 to 100%.
 export function RangeBar({ rate, low, high }: { rate: number; low: number; high: number }) {
   return (
@@ -95,36 +72,6 @@ export function RangeBar({ rate, low, high }: { rate: number; low: number; high:
       <span className="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-fd-primary/35" style={{ left: `${low}%`, width: `${high - low}%` }} />
       <span className="absolute top-1/2 size-3.5 -translate-1/2 rounded-full bg-fd-primary ring-2 ring-fd-card" style={{ left: `${rate}%` }} />
     </span>
-  );
-}
-
-// 95% Wilson intervals, in percent: the rows of the table on the page.
-const RANGES = [
-  { passed: '0 of 3', rate: 0, low: 0, high: 56 },
-  { passed: '2 of 3', rate: 67, low: 21, high: 94 },
-  { passed: '3 of 3', rate: 100, low: 44, high: 100 },
-  { passed: '9 of 10', rate: 90, low: 60, high: 98 },
-  { passed: '27 of 30', rate: 90, low: 74, high: 97 },
-];
-
-export function RangesDiagram() {
-  return (
-    <Figure caption="The dot is the pass rate and the bar is its range. 9 of 10 and 27 of 30 are both 90%, but with more trials the range is narrower.">
-      <ul className="space-y-3">
-        {RANGES.map(({ passed, rate, low, high }) => (
-          <li key={passed} className="grid grid-cols-[4rem_1fr_5.5rem] items-center gap-4 text-sm tabular-nums">
-            <span className="font-semibold">{passed}</span>
-            <RangeBar rate={rate} low={low} high={high} />
-            <span className="text-fd-muted-foreground">{low} to {high}%</span>
-          </li>
-        ))}
-        <li aria-hidden="true" className="grid grid-cols-[4rem_1fr_5.5rem] gap-4 text-xs text-fd-muted-foreground">
-          <span />
-          <span className="flex justify-between"><span>0%</span><span>50%</span><span>100%</span></span>
-          <span />
-        </li>
-      </ul>
-    </Figure>
   );
 }
 
