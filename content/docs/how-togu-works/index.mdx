@@ -12,11 +12,11 @@ AI agents don't do the same thing every time. One try tells you little, and an a
 1. **You start with a task.** A task is what a shopper asks for, with the criteria that must be met for a pass. Togu writes the first tasks for your store, and they all ask to buy something. Change them, or add your own.
 2. **Every assistant tries it several times.** It tries in the browser, and with your store's own tools if your store has any. Each try is a trial, and starts as a new visitor.
 3. **Togu records each trial.** It keeps every step and what the agent said. If the agent filled a cart, it also keeps what was in it.
-4. **Graders check each criterion on its own.** The criteria decide what counts, such as the right product in the cart or the right answer to a question. See [How a trial is graded](/docs/how-togu-works/grading).
-5. **Togu adds up the results.** It gives the pass rate with a range that says how sure the rate is. See [How sure we are](/docs/how-togu-works/metrics).
+4. **Graders check each criterion on its own.** The criteria decide what counts, such as the right product in the cart or the right answer to a question. See [How grading works](/docs/how-togu-works/grading).
+5. **Togu adds up the results.** It gives the pass rate with a range that says how sure the rate is. See [Pass rates and ranges](/docs/how-togu-works/metrics).
 6. **Each issue says what to fix.** You or your agent make the fix, and a new run shows whether it worked.
 
-[One example, start to finish](/docs/how-togu-works/example) goes through these steps with one task.
+[Fix a wrong pack size](/docs/examples/fix-a-wrong-pack-size) is an example that goes through these steps with one task.
 
 ## The words
 
@@ -35,4 +35,4 @@ Two more words tell you who is who.
 - An **assistant** is the AI app a shopper asks. Togu simulates it with its maker's own model in its maker's own agent, and does not run the app itself. A run names what it ran for each assistant.
 - An **agent** is the thing that shops. Togu's agent is the one that visits your store. Your agent is one of your own that uses Togu for you.
 
-[What Togu can't tell you](/docs/how-togu-works/limits) lists the limits of a run, and what to do about each.
+[Limits of a run](/docs/how-togu-works/limits) says what a run can't tell you, and what to do about it.
